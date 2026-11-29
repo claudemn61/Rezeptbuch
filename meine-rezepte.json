@@ -901,7 +901,7 @@
     "Rahm, Milch, Eier, Käse, Muskat und Pfeffer gut verrühren, mit Nudeln und Pilzen mischen, in die vorbereitete Form füllen, Käse und Butterflöckli darauf verteilen.",
     "Backen: ca. 25 Min. auf der untersten Rille des Ofens."
    ],
-   "cover": "https://www.bettybossi.ch/rdbimg/bb_jbxx060101_0080a/bb_jbxx060101_0080a_r01_v005_x0010.jpg",
+   "cover": "img/u/nudelauflauf-de-luxe-mx1ssr3q-a0.jpg",
    "pages": []
   },
   "nudelauflauf-bea": {
@@ -1270,6 +1270,34 @@
   },
   "marmorcake": {
    "cover": "img/u/marmorcake-mx1sr5f9-a0.jpg",
+   "pages": []
+  },
+  "meringuierter-rhabarberkuchen": {
+   "cover": "img/u/meringuierter-rhabarberkuchen-mx1sr9qj-a0.jpg",
+   "pages": []
+  },
+  "penne-alle-cinque-pi": {
+   "cover": "img/u/penne-alle-cinque-pi-mx1ssul8-a0.jpg",
+   "pages": []
+  },
+  "pilz-toasts": {
+   "cover": "img/u/pilz-toasts-mx1ssxfj-a0.jpg",
+   "pages": []
+  },
+  "pilzragout-mit-pasta": {
+   "cover": "img/u/pilzragout-mit-pasta-mx1sszyp-a0.jpg",
+   "pages": []
+  },
+  "rahm-geschnetzeltes": {
+   "cover": "img/u/rahm-geschnetzeltes-mx1stbkm-a0.jpg",
+   "pages": []
+  },
+  "ratatouille-krapfli": {
+   "cover": "img/u/ratatouille-krapfli-mx1stdv8-a0.jpg",
+   "pages": []
+  },
+  "reibekuchen-nach-opas-art": {
+   "cover": "img/u/reibekuchen-nach-opas-art-mx1stgy5-a0.jpg",
    "pages": []
   }
  },
