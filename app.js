@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '1.11.0';
+const APP_VERSION = '1.11.1';
 
 /* ---------- Hilfsfunktionen ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -331,7 +331,7 @@ async function loadUserRecipes() {
     if (!state.edit && !document.querySelector('.sheet-bg') && !location.hash.startsWith('#/r/')) refresh();
   } catch {}
 }
-const putFile = (path, b64, msg, sha) => (/^img\/[uf]\//.test(path) && rememberImg(path, b64), fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+const putFile = (path, b64, msg, sha, quiet) => (!quiet && /^img\/[uf]\//.test(path) && rememberImg(path, b64), fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
   method: 'PUT', headers: hdr(getToken(), true), body: JSON.stringify({ message: msg, content: b64, branch: 'main', ...(sha ? { sha } : {}) }) }));
 // Datei meine-rezepte.json lesen, ändern, schreiben (bei Konflikt neu laden und wiederholen)
 async function modifyDoc(fn, msg) {
@@ -1944,12 +1944,12 @@ function openHelp() {
 const settingsEl = $('#settings'), tokensEl = $('#tokens');
 const lockPage = () => { document.body.style.overflow = (settingsEl.hidden && tokensEl.hidden) ? '' : 'hidden'; };
 const openSet = () => { settingsEl.hidden = false; lockPage(); };
-const openTok = () => { settingsEl.hidden = false; tokensEl.hidden = false; lockPage(); };
+const openTok = () => { settingsEl.hidden = false; tokensEl.hidden = false; lockPage(); archInfo(); };
 $('#gear').addEventListener('click', e => { e.stopPropagation(); openSet(); });
 const onSet = async e => {
   if (e.target.closest('#setclose')) { tokensEl.hidden = true; settingsEl.hidden = true; lockPage(); return; }
   if (e.target.closest('#tokclose')) { tokensEl.hidden = true; lockPage(); return; }
-  if (e.target.closest('#opentok')) { tokensEl.hidden = false; lockPage(); return; }
+  if (e.target.closest('#opentok')) { tokensEl.hidden = false; lockPage(); archInfo(); return; }
   const sz = e.target.closest('#sizeseg [data-size]');
   const rz = e.target.closest('#rsizeseg [data-rsize]');
   if (rz) { cfg.rsize = rz.dataset.rsize; store.set('rb_rsize', cfg.rsize); applySize(); return; }
@@ -2001,7 +2001,64 @@ function updGrid() {
 }
 function updHint() { const el = $('#tokhint'); if (el) el.textContent = 'GitHub-Token ' + (getToken() ? '✓' : '✗') + ' · Claude-Schlüssel ' + (lsGet('rb_akey') ? '✓' : '✗') + ' · Link-Dienst ' + (lsGet('rb_worker') ? '✓' : '✗'); }
 function updTok() { const el = $('#tokstate'); if (el) { el.textContent = getToken() ? '✓ Token ist auf diesem Gerät hinterlegt.' : 'Kein Token hinterlegt.'; el.classList.toggle('okstate', !!getToken()); } updHint(); }
-updTok(); updImp(); applySize(); $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#toksave').click(); }); $('#vertag').textContent = 'v' + APP_VERSION; $('#ver').textContent = 'Version ' + APP_VERSION + ' · ' + R.length + ' Rezepte'; setSync(getToken() ? '' : 'Nur lesen (kein Token eingetragen)', '');
+
+/* Fremdbilder (Web-Links, Google) ins Repo kopieren: img/u/<rezept>-<stempel>-<n>.jpg */
+let arch = null;
+const archWant = (kind, x) => !!x && !/^img\//.test(x) && (kind === 'g' ? x.startsWith('G:') : /^https?:/.test(x));
+const archTodo = kind => R.filter(r => [r.cover, ...(r.pages || [])].some(x => archWant(kind, x)));
+function archInfo() {
+  const el = $('#archmsg'); if (!el || arch) return;
+  el.classList.remove('okstate');
+  el.textContent = 'Rezepte mit Web-Bildern: ' + archTodo('web').length + ' · mit Google-Bildern: ' + archTodo('g').length;
+}
+async function archiveRun(kind) {
+  if (arch) return;
+  const msg = (t, ok) => { const el = $('#archmsg'); if (el) { el.textContent = t; el.classList.toggle('okstate', !!ok); } };
+  if (!getToken()) { msg('GitHub-Token fehlt (oben eintragen)'); return; }
+  const todo = archTodo(kind);
+  if (!todo.length) { msg('Nichts zu tun: keine solchen Bilder vorhanden.', true); return; }
+  const nImg = todo.reduce((n, r) => n + [r.cover, ...(r.pages || [])].filter(x => archWant(kind, x)).length, 0);
+  if (!confirm(todo.length + ' Rezepte mit ' + nImg + ' Bildern ins Repo kopieren? Das dauert einige Minuten, die App dabei offen lassen.')) return;
+  arch = { stop: false };
+  const stopB = $('#arch-stop'); if (stopB) stopB.hidden = false;
+  const patches = {}; let n = 0, ok = 0; const failed = [];
+  const flush = async () => {
+    const ps = { ...patches }; Object.keys(patches).forEach(k => delete patches[k]);
+    if (!Object.keys(ps).length) return;
+    await modifyDoc(d => {
+      const ids = new Set(d.recipes.map(x => x.id)), ov = { ...d.overrides };
+      Object.entries(ps).forEach(([id, v]) => { if (!ids.has(id)) ov[id] = { ...(ov[id] || {}), cover: v.cover, pages: v.pages }; });
+      return { ...d, recipes: d.recipes.map(x => ps[x.id] && ids.has(x.id) ? { ...x, cover: ps[x.id].cover, pages: ps[x.id].pages } : x), overrides: ov };
+    }, 'App: Fremdbilder ins Repo übernommen');
+  };
+  try {
+    for (const r of todo) {
+      if (arch.stop) break;
+      msg('Sichere ' + (++n) + ' / ' + todo.length + ': ' + r.n);
+      const refs = [r.cover || '', ...(r.pages || [])], out = [], stamp = Date.now().toString(36); let changed = false, bad = false;
+      for (let i = 0; i < refs.length; i++) {
+        if (!archWant(kind, refs[i])) { out.push(refs[i]); continue; }
+        try {
+          const data = await loadImageData(refs[i]);
+          const path = 'img/u/' + r.id + '-' + stamp + '-a' + i + '.jpg';
+          const x = await putFile(path, data.split(',')[1], 'App: Foto gesichert', undefined, true);
+          if (!x.ok) throw new Error('PUT ' + x.status);
+          out.push(path); changed = true;
+        } catch { out.push(refs[i]); bad = true; }
+      }
+      if (bad) failed.push(r.n);
+      if (changed) { patches[r.id] = { cover: out[0], pages: out.slice(1) }; ok++; if (Object.keys(patches).length >= 8) await flush(); }
+    }
+    await flush();
+    const f = failed.length ? ' · nicht ladbar (' + failed.length + '): ' + failed.slice(0, 8).join(', ') + (failed.length > 8 ? ' …' : '') : '';
+    msg((arch.stop ? 'Abgebrochen. ' : '✓ Fertig. ') + ok + ' Rezepte gesichert' + f, !failed.length && !arch.stop);
+  } catch (e) {
+    try { await flush(); } catch {}
+    msg('⚠ ' + e.message + ' (' + ok + ' Rezepte bereits gesichert)');
+  } finally { arch = null; if (stopB) stopB.hidden = true; }
+}
+
+updTok(); updImp(); applySize(); archInfo(); $('#arch-web').addEventListener('click', () => archiveRun('web')); $('#arch-g').addEventListener('click', () => archiveRun('g')); $('#arch-stop').addEventListener('click', () => { if (arch) arch.stop = true; }); $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#toksave').click(); }); $('#vertag').textContent = 'v' + APP_VERSION; $('#ver').textContent = 'Version ' + APP_VERSION + ' · ' + R.length + ' Rezepte'; setSync(getToken() ? '' : 'Nur lesen (kein Token eingetragen)', '');
 
 /* ---------- Start ---------- */
 renderFilters();
