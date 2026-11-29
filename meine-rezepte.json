@@ -358,7 +358,7 @@
     "Die Zuckermenge ist abhängig von der Süße des Weines und natürlich des eigenen Geschmacks. Wer es nicht so süß mag, kann auch trockenen Wein und Cava nehmen.",
     "Abwandlungen: Als Früchte können auch Birnen, Ananas, Kiwi, Mandarinen ... genommen werden. Die kann Zitronenlimonade durch Gingerale ersetzt werden."
    ],
-   "cover": "https://img.chefkoch-cdn.de/ck.de/rezepte/238/238029/1128620-420x280-fix-weisse-sangria.jpg",
+   "cover": "img/u/weise-sangria-mx1t7exf-a0.jpg",
    "pages": []
   },
   "ofenkartoffeln-mit-lachs": {
@@ -1398,6 +1398,10 @@
   },
   "sangria": {
    "cover": "img/u/sangria-mx1t78mt-a0.jpg",
+   "pages": []
+  },
+  "supersaftiger-apfelkuchen": {
+   "cover": "img/u/supersaftiger-apfelkuchen-mx1t7cst-a0.jpg",
    "pages": []
   }
  },
