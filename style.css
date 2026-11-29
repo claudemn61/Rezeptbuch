@@ -25,7 +25,7 @@ h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;margin:0;
   border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .top-inner{max-width:960px;margin:0 auto;padding:10px 14px 10px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--crust);margin-bottom:10px;cursor:pointer}
-.brand h1{font-size:34px;letter-spacing:-.01em;color:var(--ink)}
+.brand h1{font-size:clamp(21px,6.6vw,32px);letter-spacing:-.01em;color:var(--ink);white-space:nowrap;min-width:0}
 .brand>svg{width:34px;height:34px}
 .brand>svg.blogo{width:36px;height:36px}
 .ver{margin-left:auto;font-size:12px;color:var(--muted);opacity:.8}
