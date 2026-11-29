@@ -1989,9 +1989,10 @@ settingsEl.addEventListener('click', onSet); tokensEl.addEventListener('click', 
 applyTheme();
 function updImp() {
   const a = $('#akeystate'), w = $('#wurlstate');
-  if (a) a.textContent = lsGet('rb_akey') ? 'Claude-Schlüssel ist auf diesem Gerät hinterlegt.' : 'Kein Claude-Schlüssel hinterlegt.';
+  const st = (el, on, t) => { if (!el) return; el.textContent = (on ? '✓ ' : '') + t; el.classList.toggle('okstate', !!on); };
+  st(a, lsGet('rb_akey'), lsGet('rb_akey') ? 'Claude-Schlüssel ist auf diesem Gerät hinterlegt.' : 'Kein Claude-Schlüssel hinterlegt.');
   updHint();
-  if (w) w.textContent = lsGet('rb_worker') ? 'Link-Dienst: ' + lsGet('rb_worker').replace(/^https?:\/\//, '') : 'Kein Link-Dienst hinterlegt.';
+  st(w, lsGet('rb_worker'), lsGet('rb_worker') ? 'Link-Dienst: ' + lsGet('rb_worker').replace(/^https?:\/\//, '') : 'Kein Link-Dienst hinterlegt.');
 }
 function updGrid() {
   const on = !!activeLayout(null), n = gridCount(null);
@@ -1999,7 +2000,7 @@ function updGrid() {
   const el = $('#gridnote'); if (el) el.textContent = on ? 'Raster ist aktiv (' + n + ' Kacheln auf Home). «Ein» tippen für eine andere Anordnung.' : 'Aus. «Ein» tippen: die App schlägt passende Anordnungen für die ' + n + ' Kacheln auf Home vor.';
 }
 function updHint() { const el = $('#tokhint'); if (el) el.textContent = 'GitHub-Token ' + (getToken() ? '✓' : '✗') + ' · Claude-Schlüssel ' + (lsGet('rb_akey') ? '✓' : '✗') + ' · Link-Dienst ' + (lsGet('rb_worker') ? '✓' : '✗'); }
-function updTok() { const el = $('#tokstate'); if (el) el.textContent = getToken() ? 'Token ist auf diesem Gerät hinterlegt.' : 'Kein Token hinterlegt.'; updHint(); }
+function updTok() { const el = $('#tokstate'); if (el) { el.textContent = getToken() ? '✓ Token ist auf diesem Gerät hinterlegt.' : 'Kein Token hinterlegt.'; el.classList.toggle('okstate', !!getToken()); } updHint(); }
 updTok(); updImp(); applySize(); $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#toksave').click(); }); $('#vertag').textContent = 'v' + APP_VERSION; $('#ver').textContent = 'Version ' + APP_VERSION + ' · ' + R.length + ' Rezepte'; setSync(getToken() ? '' : 'Nur lesen (kein Token eingetragen)', '');
 
 /* ---------- Start ---------- */
