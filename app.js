@@ -2009,7 +2009,7 @@ const archTodo = kind => R.filter(r => [r.cover, ...(r.pages || [])].some(x => a
 function archInfo() {
   const el = $('#archmsg'); if (!el || arch) return;
   el.classList.remove('okstate');
-  el.textContent = 'Rezepte mit Web-Bildern: ' + archTodo('web').length + ' · mit Google-Bildern: ' + archTodo('g').length;
+  const n = archTodo('web').length; el.textContent = n ? 'Rezepte mit Web-Bildern, die noch nicht gesichert sind: ' + n : '✓ Alle Web-Bilder sind gesichert.'; el.classList.toggle('okstate', !n);
 }
 async function archiveRun(kind) {
   if (arch) return;
@@ -2066,7 +2066,7 @@ async function archiveRun(kind) {
   } finally { arch = null; if (stopB) stopB.hidden = true; }
 }
 
-updTok(); updImp(); applySize(); archInfo(); $('#arch-web').addEventListener('click', () => archiveRun('web')); $('#arch-g').addEventListener('click', () => archiveRun('g')); $('#arch-stop').addEventListener('click', () => { if (arch) arch.stop = true; }); $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#toksave').click(); }); $('#vertag').textContent = 'v' + APP_VERSION; $('#ver').textContent = 'Version ' + APP_VERSION + ' · ' + R.length + ' Rezepte'; setSync(getToken() ? '' : 'Nur lesen (kein Token eingetragen)', '');
+updTok(); updImp(); applySize(); archInfo(); $('#arch-web').addEventListener('click', () => archiveRun('web')); $('#arch-stop').addEventListener('click', () => { if (arch) arch.stop = true; }); $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#toksave').click(); }); $('#vertag').textContent = 'v' + APP_VERSION; $('#ver').textContent = 'Version ' + APP_VERSION + ' · ' + R.length + ' Rezepte'; setSync(getToken() ? '' : 'Nur lesen (kein Token eingetragen)', '');
 
 /* ---------- Start ---------- */
 renderFilters();
