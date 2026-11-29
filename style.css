@@ -27,6 +27,7 @@ h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;margin:0;
 .brand{display:flex;align-items:center;gap:10px;color:var(--crust);margin-bottom:10px;cursor:pointer}
 .brand h1{font-size:34px;letter-spacing:-.01em;color:var(--ink)}
 .brand>svg{width:34px;height:34px}
+.brand>svg.blogo{width:32px;height:32px;margin-left:-2px}
 .ver{margin-left:auto;font-size:12px;color:var(--muted);opacity:.8}
 .count{margin-left:8px;font-size:13px;color:var(--muted)}
 .top-inner{position:relative}
