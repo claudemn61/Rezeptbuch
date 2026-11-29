@@ -1038,7 +1038,7 @@
    ],
    "cover": "G:ox_8WMvF2uWVO3MoDGcEuXnnI5yMRYyvORU18xeD58zdph3pEuUviyGV2WDe9fIu63QxGkZu9QcsxubwWafm",
    "pages": [
-    "https://img.chefkoch-cdn.de/rezepte/180521078220848/bilder/9022/crop-960x720/crepesteig.jpg",
+    "img/u/crepesteig-mx1sq5ls-a1.jpg",
     "G:jFXQosBPyHwPawZf6K2ixEfmyjZnm86dqqqeXYzanyK8VDDlZyrxEH_Uxzw0J_3MFu54-bza8ObXw8THVRDnFg"
    ]
   },
@@ -1210,6 +1210,34 @@
   },
   "broccolisalat": {
    "cover": "img/u/broccolisalat-mx1spxg9-a0.jpg",
+   "pages": []
+  },
+  "cannelloni-mit-poulet-und-zucchini": {
+   "cover": "img/u/cannelloni-mit-poulet-und-zucchini-mx1sq1ls-a0.jpg",
+   "pages": []
+  },
+  "caramellisierte-pflaumen-tarte": {
+   "cover": "img/u/caramellisierte-pflaumen-tarte-mx1sq3un-a0.jpg",
+   "pages": []
+  },
+  "crevetten-wasabi-bruschette": {
+   "cover": "img/u/crevetten-wasabi-bruschette-mx1sq73a-a0.jpg",
+   "pages": []
+  },
+  "edamame-salat-mit-grapefruits": {
+   "cover": "img/u/edamame-salat-mit-grapefruits-mx1sq8u1-a0.jpg",
+   "pages": []
+  },
+  "fruchtebowle": {
+   "cover": "img/u/fruchtebowle-mx1sqa8b-a0.jpg",
+   "pages": []
+  },
+  "fruchtebowle-mit-alkohol": {
+   "cover": "img/u/fruchtebowle-mit-alkohol-mx1sqbdu-a0.jpg",
+   "pages": []
+  },
+  "gebratene-pimientos-de-padron": {
+   "cover": "img/u/gebratene-pimientos-de-padron-mx1sqd0l-a0.jpg",
    "pages": []
   }
  },
