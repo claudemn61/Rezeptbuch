@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '1.11.1';
+const APP_VERSION = '1.11.2';
 
 /* ---------- Hilfsfunktionen ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -2039,7 +2039,15 @@ async function archiveRun(kind) {
       for (let i = 0; i < refs.length; i++) {
         if (!archWant(kind, refs[i])) { out.push(refs[i]); continue; }
         try {
-          const data = await loadImageData(refs[i]);
+          let data;
+          try { data = await loadImageData(refs[i]); }
+          catch (e0) {
+            // Bild-Link veraltet: aktuelles Titelbild von der Rezeptseite holen
+            if (i !== 0 || !/^https?:/.test(r.src || '')) throw e0;
+            const urls = imageUrlsFromHtml(await fetchPage(r.src), r.src);
+            for (const u of urls) { try { data = await loadImageData(u); break; } catch {} }
+            if (!data) throw e0;
+          }
           const path = 'img/u/' + r.id + '-' + stamp + '-a' + i + '.jpg';
           const x = await putFile(path, data.split(',')[1], 'App: Foto gesichert', undefined, true);
           if (!x.ok) throw new Error('PUT ' + x.status);
