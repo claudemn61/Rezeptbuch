@@ -904,6 +904,40 @@
     "img/u/passion-fruit-frozen-daiquiri-2.jpg"
    ],
    "added": "2026-12-01"
+  },
+  {
+   "id": "porto-tonic-1t6v",
+   "n": "Porto Tonic",
+   "folder": "cocktails",
+   "src": "",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "60 ml Portwein rot",
+    "120 ml Tonic Water",
+    "2 Scheibe(n) Limette(n)",
+    "Dekoration",
+    "Ein Minze-Zweig"
+   ],
+   "steps": [
+    "Diese Schritt-für-Schritt-Anleitung kann exakt so befolgt werden. Wir persönlich haben jedoch bei speziell der Aromatisierung oder dem Mischverhältnis oder auch der Wahl des Portweins enorme Unterschiede im Geschmack erreicht. Es lohnt sich daher experimentierfreudig zu sein!",
+    "Schritt 1: Vorbereitung des Glases",
+    "Beginnen Sie mit einem hohen, schlanken Glas. Füllen Sie es bis zum Rand mit Eiswürfeln, um das Getränk kalt zu halten und eine langsame Verdünnung zu gewährleisten. Als Glas eignet sich ein Cocktail-Glas am besten.",
+    "Schritt 2: Hinzufügen des Portweins",
+    "Giessen Sie 60 ml des ausgewählten Portweins vorsichtig über das Eis. Der Ruby Port bietet intensive Fruchtnoten, der White Port zeichnet sich durch seine blumigen Aromen aus, und der Rosé Port fügt eine sanfte Süsse und Farbe hinzu. Je nach Mischverhältnis kommt bei weniger Port mehr die bittere Note des Tonic oder aber die Süsse des Portweines zur Geltung.",
+    "Schritt 3: Tonic Wasser hinzufügen",
+    "Fügen Sie langsam etwa 120 ml Tonic Wasser hinzu. Das vorsichtige Einschenken hilft, die Kohlensäure und die Spritzigkeit des Tonics zu bewahren.",
+    "Schritt 4: Aromatisierung",
+    "Garnieren Sie den Drink mit einer frischen Zitronen-, Orangen- oder Limettenscheibe. Diese Zutaten ergänzen die Aromen des Portweins und fügen eine frische, zitrusartige Note hinzu. Für ein noch intensiveres Aroma können Sie auch frische Kräuter wie Minze oder Rosmarin hinzufügen.",
+    "Schritt 5: Servieren und fertig!",
+    "Rühren Sie den Drink leicht um, um die Aromen zu vermischen. Servieren Sie den Port Tonic sofort, um seine frische und spritzige Qualität zu bewahren."
+   ],
+   "cover": "img/u/porto-tonic-1t6v-1.jpg",
+   "pages": [
+    "img/u/porto-tonic-1t6v-2.jpg",
+    "img/u/porto-tonic-1t6v-3.jpg"
+   ],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
