@@ -604,6 +604,27 @@
    "cover": "img/u/mojito-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "prosecco-wunderbar",
+   "n": "Prosecco Wunderbar",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.prosecco-wunderbar.1961.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "1,5 cl Aperol",
+    "1 cl Lime Juice",
+    "1 cl Zitronensaft",
+    "1,5 cl Orangensaft",
+    "2 cl Prosecco"
+   ],
+   "steps": [
+    "Shaker mit Eis auffüllen. Nun werden Lime Juice, Zitronensaft, Aperol und der O-Saft beigemengt. Das Ganze wird jetzt gut geshaked und anschließend in ein Proseccoglas abgeseiert. Jetzt gibt man noch den Prosecco dazu und rührt diesen vorsichtig unter."
+   ],
+   "cover": "img/u/prosecco-wunderbar-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
