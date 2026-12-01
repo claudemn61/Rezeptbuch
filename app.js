@@ -1735,17 +1735,19 @@ function renderList() {
   const t = tokens(state.q);
   const res = search(state.q);
   if (!state.q && state.filter === 'fav') { const ord = [...state.fav]; res.sort((a, b) => ord.indexOf(a.r.id) - ord.indexOf(b.r.id)); }
+  const cdFavOn = !state.q && state.filter === CD_FOLDER && store.get('rb_cdfav', false);
+  if (cdFavOn) { for (let i = res.length - 1; i >= 0; i--) if (!state.fav.has(res[i].r.id)) res.splice(i, 1); }
   state.nav = res.map(x => x.r.id);
   const inFolder = !state.q && FB[state.filter];
   if (!state.q && state.filter === 'abc' && !state.letter) { countEl.textContent = R.length; clearEl.hidden = true; view.innerHTML = letterBar(); return; }
   const abcHead = !state.q && state.filter === 'abc' ? letterBar() : '';
-  const head = (inFolder || !res.length ? '' : `<div class="vrow">${rviewBtn()}</div>`) + (abcHead || (inFolder ? `<nav class="crumbs">${FB[state.filter] && !FB[state.filter].parent ? `<button type="button" class="chip libbtn" data-lib="${esc(state.filter)}" aria-label="Basiswissen" title="Basiswissen">📚</button>` : ''}${res.length ? rviewBtn() : ''}${state.edit ? '<button type="button" class="chip upbtn" data-up aria-label="Zurück">‹ Zurück</button>' : ''}<a href="#" data-crumb="">Start</a>${pathOf(state.filter).map((f, i, a) => ' › ' + (i < a.length - 1 ? `<a href="#" data-crumb="${esc(f.id)}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`)).join('')}</nav>${state.filter === CD_FOLDER && !state.edit ? cdBar() : ''}${barHtml()}${tilesBlock(state.filter)}` : ''));
+  const head = (inFolder || !res.length ? '' : `<div class="vrow">${rviewBtn()}</div>`) + (abcHead || (inFolder ? `<nav class="crumbs">${FB[state.filter] && !FB[state.filter].parent ? `<button type="button" class="chip libbtn" data-lib="${esc(state.filter)}" aria-label="Basiswissen" title="Basiswissen">📚</button>` : ''}${res.length ? rviewBtn() : ''}${state.filter === CD_FOLDER && !state.edit ? `<button type="button" class="chip vbtn favf" id="cd-favf" aria-pressed="${cdFavOn}" aria-label="Nur Favoriten" title="Nur Favoriten">${cdFavOn ? '★' : '☆'}</button>` : ''}${state.edit ? '<button type="button" class="chip upbtn" data-up aria-label="Zurück">‹ Zurück</button>' : ''}<a href="#" data-crumb="">Start</a>${pathOf(state.filter).map((f, i, a) => ' › ' + (i < a.length - 1 ? `<a href="#" data-crumb="${esc(f.id)}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`)).join('')}</nav>${state.filter === CD_FOLDER && !state.edit ? cdBar() : ''}${barHtml()}${tilesBlock(state.filter)}` : ''));
   countEl.textContent = res.length === R.length ? R.length : res.length + '/' + R.length;
   clearEl.hidden = !state.q;
   if (state.edit && inFolder) { view.innerHTML = `<section class="home editing">${head}</section>`; setSync(sync.msg, sync.kind); return; }
   if (!res.length && !state.q && inFolder && kids(state.filter).some(f => f.show)) { view.innerHTML = head; return; }
   if (!res.length) {
-    view.innerHTML = head + `<div class="empty"><b>${state.q ? 'Nichts gefunden' : state.filter === 'fav' ? 'Noch keine Favoriten' : 'Hier ist noch nichts'}</b>${state.q ? 'Für „' + esc(state.q) + '“ gibt es keine Treffer.' : state.filter === 'fav' ? 'Tippe im Rezept auf den Stern, dann erscheint es hier.' : 'In diesem Ordner liegen noch keine Rezepte.'}
+    view.innerHTML = head + `<div class="empty"><b>${state.q ? 'Nichts gefunden' : (state.filter === 'fav' || cdFavOn) ? 'Noch keine Favoriten' : 'Hier ist noch nichts'}</b>${state.q ? 'Für „' + esc(state.q) + '“ gibt es keine Treffer.' : state.filter === 'fav' ? 'Tippe im Rezept auf den Stern, dann erscheint es hier.' : cdFavOn ? 'Tippe im Rezept auf den Stern, oder tippe oben nochmals auf ★ für alle Cocktails.' : 'In diesem Ordner liegen noch keine Rezepte.'}
       ${state.q && R.some(r => !r.hasText) ? '<br><small>Rezepte, die nur als Foto vorliegen, lassen sich nur über den Titel finden.</small>' : ''}</div>`;
     return;
   }
@@ -1961,6 +1963,7 @@ function openFolderMulti(r) {
 view.addEventListener('click', e => {
   if (e.target.closest('#import')) { openImport(); return; }
   if (e.target.closest('#hedit')) { state.edit = !state.edit; refresh(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('#cd-favf')) { store.set('rb_cdfav', !store.get('rb_cdfav', false)); refresh(); return; }
   if (e.target.closest('#rview')) { store.set('rb_rview', (store.get('rb_rview', 'grid') === 'list') ? 'grid' : 'list'); refresh(); return; }
   if (e.target.closest('#hadd')) { openTileEditor(null, ($('#tiles') || {}).dataset ? $('#tiles').dataset.parent || null : null); return; }
   if (e.target.closest('[data-up]')) {
