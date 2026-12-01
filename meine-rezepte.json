@@ -646,6 +646,30 @@
    "cover": "img/u/rum-punch-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "sangria-itn1",
+   "n": "Sangria",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.sangria.412.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "2 Fl. Rotwein",
+    "8 cl Brandy",
+    "8 cl Curaçao Triple Sec",
+    "4 cl Zuckersirup",
+    "160 ml Orangensaft",
+    "3 Orange(n)",
+    "2 Apfel",
+    "3 Zitrone(n)"
+   ],
+   "steps": [
+    "Zitronen, Orangen und Äpfel waschen, putzen und in Stücke schneiden. In eine große Karaffe oder ein Bowlengefäß geben, mit Rotwein begießen und mit Zuckersirup süßen. Alle übrigen flüssigen Zutaten dazugeben, umrühren und im Kühlschrank etwa 2-3 Stunden ziehen lassen."
+   ],
+   "cover": "img/u/sangria-itn1-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
