@@ -500,6 +500,27 @@
    "cover": "img/u/gin-tonic-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "gluhwein",
+   "n": "Glühwein",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.gluehwein.3428.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "12 Esslöffel Zucker",
+    "2 Zimtstange(n)",
+    "4 Liter Rotwein",
+    "2 1/2 Orange(n)",
+    "1 Orange(n)"
+   ],
+   "steps": [
+    "Den Wein zusammen mit der Orange (die in Scheiben geschnitten ist) und den 2 1/2 gepressten Orangen in einen großen Kochtopf geben. Dazu die 2 Zimtstangen und alles zusammen erwärmen... Den Zucker hinzufügen und abschmecken (kann nach belieben mehr oder weniger Zucker sein) Der Glühwein darf NICHT kochen!!! Viel Spass und nette Abende :) Tipp: Orange(n) möglichst frisch gepresst verwenden."
+   ],
+   "cover": "img/u/gluhwein-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
