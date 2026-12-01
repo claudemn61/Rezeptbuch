@@ -854,26 +854,6 @@
    "added": "2026-12-01"
   },
   {
-   "id": "aperol-spritz-original",
-   "n": "Aperol Spritz Original",
-   "folder": "cocktails",
-   "src": "",
-   "tags": [],
-   "port": 1,
-   "ing": [
-    "30 ml Sodawasser",
-    "60 ml Aperol",
-    "90 ml Prosecco"
-   ],
-   "steps": [
-    "Zuerst die Eiswürfel in ein grosses Weinglas geben. Mit 3 Teilen Prosecco D.O.C. (90 ml) aufgiessen. 2 Teile Aperol (60 ml) und 1 Teil Soda (30 ml) dazugeben. Mit einer Orangenscheibe garnieren.",
-    "Dekoration: Orangenscheibe"
-   ],
-   "cover": "img/u/aperol-spritz-original-1.jpg",
-   "pages": [],
-   "added": "2026-12-01"
-  },
-  {
    "id": "passion-fruit-frozen-daiquiri",
    "n": "Passion fruit frozen Daiquiri",
    "folder": "cocktails",
