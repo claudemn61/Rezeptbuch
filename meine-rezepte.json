@@ -562,6 +562,26 @@
    "cover": "img/u/mai-tai-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "margarita",
+   "n": "Margarita",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.margarita.186.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "4 cl Tequila Silver",
+    "2 cl Cointreau",
+    "1 cl Zuckersirup",
+    "2 cl Zitronensaft"
+   ],
+   "steps": [
+    "Im Shaker auf einigen Eiswürfeln alle Zutaten schütteln. In eine vorgekühlte Cocktailschale geben. Ganz stilecht mit Salzrand: Einfach mit einer Zitronenscheibe einmal am Glasrand entlangfahren und das Glas kurz in einen flachen Teller mit Salz tauchen."
+   ],
+   "cover": "img/u/margarita-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
