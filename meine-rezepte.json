@@ -958,6 +958,25 @@
    "cover": "img/u/aperol-spritz-original-2krp-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "caipirinja-original-brasil",
+   "n": "Caipirinja Original Brasil",
+   "folder": "cocktails",
+   "src": "",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "4 1/4 Limette(n)",
+    "1.5 Teelöffel Rohrzucker weiss",
+    "70 cl Cachaca"
+   ],
+   "steps": [
+    "Pro Glas: eine Limette vierteln, die Spitzen abschneiden, das weisse Zentrum entfernen. Zusammen mit dem Rohrzucker im Glas 1 Minute stampfen. Mit Eis das Glas auffüllen. Übergiessen mit Cachaca."
+   ],
+   "cover": "img/u/caipirinja-original-brasil-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
