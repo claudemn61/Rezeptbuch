@@ -730,6 +730,27 @@
    "cover": "img/u/the-one-and-only-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "whiskey-sour",
+   "n": "Whiskey Sour",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.whiskey-sour.712.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "6 cl Bourbon Whiskey",
+    "3 cl Zitronensaft",
+    "1 cl Limettensaft",
+    "2 cl Zuckersirup",
+    "1 Eiweiß"
+   ],
+   "steps": [
+    "Zuerst der Dry Shake: alle Zutaten ohne Eis in den Shaker geben und rund 12 Sekunden kräftig schütteln – so wird das Eiweiß schön schaumig. Dann der Wet Shake: Eiswürfel dazugeben und erneut kräftig schütteln. In ein Old-fashioned-Glas abseihen und mit Orangenzeste, einer Cocktailkirsche und ein paar Tropfen Angostura auf dem Schaum garnieren."
+   ],
+   "cover": "img/u/whiskey-sour-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
