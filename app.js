@@ -102,7 +102,7 @@ function search(q) {
   const fset = FB[state.filter] ? (!t.length && kids(state.filter).some(f => f.show) ? new Set([state.filter]) : subtree(state.filter)) : null;
   let list = R.filter(r => {
     switch (state.filter) {
-      case 'fav': return state.fav.has(r.id);
+      case 'fav': return state.fav.has(r.id) && !isCocktail(r);
       case 'text': return r.hasText;
       case 'foto': return !r.hasText;
       case 'alle': return true;
@@ -1158,6 +1158,8 @@ function applySize() {
 /* ---------- Cocktails: Direktimport von cocktaildreams.de ---------- */
 const CD_FOLDER = 'cocktails', CD_BASE = 'https://www.cocktaildreams.de';
 const CD_FAVS = [['Amaretto Sour', 'amaretto-sour.514'], ['Amaretto Sunrise', 'amaretto-sunrise.1970'], ['American Red', 'american-red.2750'], ['Aperol Sling', 'aperol-sling.4163'], ['Aperol-Sour', 'aperol-sour.223'], ['Before Sunset', 'before-sunset.1707'], ['Caipirinha', 'caipirinha.128'], ['Caipirinha (Original Version)', 'caipirinha-original-version.3862'], ['Daiquiri', 'daiquiri.47'], ['Dinghi'], ['Feuerzangen-Bowle'], ['Frozen Daiquiri', 'frozen-daiquiri.93'], ['Gin Tonic'], ['Glühwein'], ['Highball HC3'], ['Mai Tai'], ['Mango Flirt'], ['Margarita', 'margarita.186'], ['Mojito', 'mojito.55'], ['Prosecco Wunderbar'], ['Rum Punch'], ['Sangria'], ['Tequila Sour'], ['Tequila Sunrise'], ['The one and only'], ['Whiskey Sour', 'whiskey-sour.712'], ['Aperol Spritz'], ['Hugo'], ['Whiskey Gingerale'], ['Paloma'], ['Porto Tonic'], ['Aperol Spritz Original']];
+/* Cocktail-Favoriten gehören nur in den Ordner «Cocktails», nicht zu den übrigen Favoriten */
+const isCocktail = r => foldersOf(r).includes(CD_FOLDER);
 const cdUrl = k => CD_BASE + '/cooldrinks/cocktailrezept.' + k + '.html';
 const cdNorm = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
 const cdTitle = n => String(n || '').replace(/\s*[-–|]\s*(Top\s+)?Cocktail Rezept.*$/i, '').replace(/\s+(Cocktail\s+)?Rezept(\s+&.*)?$/i, '').trim() || n;
@@ -1368,7 +1370,7 @@ function renderHome() {
   countEl.textContent = R.length;
   clearEl.hidden = true;
   const rec = recent().slice(0, 6);
-  const fav = R.filter(r => state.fav.has(r.id));
+  const fav = R.filter(r => state.fav.has(r.id) && !isCocktail(r));
   view.innerHTML = `
     <section class="home${state.edit ? ' editing' : ''}">
       ${barHtml()}
