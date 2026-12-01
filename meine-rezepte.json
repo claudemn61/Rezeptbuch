@@ -771,6 +771,27 @@
    "cover": "img/u/aperol-spritz-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "hugo",
+   "n": "Hugo",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.hugo.4353.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "1 Scheibe Limette(n)",
+    "1,5 cl Holunderblütensirup",
+    "3 Blätter Minze, frisch",
+    "7 cl Sodawasser",
+    "11 cl Prosecco"
+   ],
+   "steps": [
+    "3-4 Eiswürfel ins Glas geben,Holundersirup dazu geben,anschliessend Prosecco und Mineralwasser (Sprudel) auffüllen und kurz verrühren."
+   ],
+   "cover": "img/u/hugo-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
