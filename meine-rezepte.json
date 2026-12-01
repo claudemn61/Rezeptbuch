@@ -831,6 +831,27 @@
    "cover": "img/u/porto-tonic-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "whiskey-gingerale",
+   "n": "Whiskey Gingerale",
+   "folder": "cocktails",
+   "src": "",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "5 cl Whiskey",
+    "15 cl Ginger Ale"
+   ],
+   "steps": [
+    "Lecker",
+    "Dekoration",
+    "Eiswürfel",
+    "Strohhalm"
+   ],
+   "cover": "img/u/whiskey-gingerale-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
