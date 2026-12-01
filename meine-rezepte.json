@@ -482,6 +482,24 @@
    "cover": "img/u/frozen-daiquiri-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "gin-tonic",
+   "n": "Gin Tonic",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.gin-tonic.400.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "5 cl Gin",
+    "Tonic Water"
+   ],
+   "steps": [
+    "Ein paar Eiswürfel in das Glas geben, etwa 5 cl Gin darüber und mit Tonic Water auffüllen. Fertig!"
+   ],
+   "cover": "img/u/gin-tonic-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
