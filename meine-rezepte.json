@@ -440,6 +440,29 @@
    "cover": "img/u/dinghi-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "feuerzangen-bowle",
+   "n": "Feuerzangen-Bowle",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.feuerzangen-bowle.306.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "1 Zimtstange(n)",
+    "2 Orange(n)",
+    "1 Zitrone(n)",
+    "6 Nelken",
+    "1.25 l Rotwein",
+    "1 Zuckerhut",
+    "35 cl Strohrum"
+   ],
+   "steps": [
+    "Aus Zitrone und Orangen werden Saft ausgepresst und zusammen mit dem Rotwein und den Gewürznelken sowie Zimt in einem großen Topf erhitzt. Die heiße Mixtur wird nach etwas umrühren in ein Bowlengefäß umgefüllt, das natürlich hitzebeständig sein sollte. Nun muß der Zuckerhut über das Bowlengefäß gehängt werden, dazu gibt es spezielle Zuckerhutzangen im Handel. OK, ist der Zuckerhut erst irgendwie über dem Gefäß, wird er mit hochprozentigem Rum getränkt und angezündet. Nun kann man mit einer Schöpfkelle nach und nach noch mehr Rum auf den Zuckerhut geben, bis dieser vollständig karamelisiert ist und im Punsch verschwunden... Den fertigen Punsch umrühren und servieren."
+   ],
+   "cover": "img/u/feuerzangen-bowle-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
