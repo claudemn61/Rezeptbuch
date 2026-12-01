@@ -381,6 +381,25 @@
    "cover": "img/u/caipirinha-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "caipirinha-original-version",
+   "n": "Caipirinha (Original Version)",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.caipirinha-original-version.3862.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "6 cl Cachaca",
+    "1 Limette(n)",
+    "2-3 bl Zucker weiß"
+   ],
+   "steps": [
+    "Die Kapseln der Limette entfernen, danach die Limette mit sanftem Druck auf einer festen Unterlage hin- und herrollen. Die Limette dann in Scheiben (!) schneiden. Limettenscheiben, Eiswürfel, Zucker und Cachaca in den Shaker geben. Kräftig shaken. Den Shakerinhalt mitsamt Eiswürfeln in ein Caipirinhaglas geben."
+   ],
+   "cover": "img/u/caipirinha-original-version-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
