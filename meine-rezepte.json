@@ -419,6 +419,27 @@
    "cover": "img/u/daiquiri-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "dinghi",
+   "n": "Dinghi",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.dinghi.1079.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "3 cl Rum weiß",
+    "0.5 cl Erdbeersirup",
+    "2 cl Zitronensaft",
+    "9,5 cl Mangosaft",
+    "1 cl Maracujasaft"
+   ],
+   "steps": [
+    "(Kurz-)Mixanleitung: Shaker, Erdbeersirup on Top"
+   ],
+   "cover": "img/u/dinghi-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
