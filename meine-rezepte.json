@@ -625,6 +625,27 @@
    "cover": "img/u/prosecco-wunderbar-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "rum-punch",
+   "n": "Rum Punch",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.rum-punch.48.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "350 ml Rotwein",
+    "1 Flasche Weißwein halbtrocken",
+    "3 Zitrone(n)",
+    "375 g Zucker",
+    "350 ml Rum braun"
+   ],
+   "steps": [
+    "Dieser fruchtig-süße Punsch, Rezept für ca. 10 Gläser, wurde auf speziellen Wunsch aufgenommen. Den Zitronensaft zusammen mit Rum, Rotwein und Zucker unter Umrühren im Kochtopf erhitzen. Dabei sollte sich der Zucker langsam auflösen (nicht kochen lassen). Kurz vor dem Ausschenken noch den Weißwein dazugießen. Katerstimmung kommt beim Punsch-Trinken leicht auf: Durch den hohen Zuckergehalt im Punsch, wacht man am nächsten Morgen schneller mit leichtem Brummen im Kopf auf, als man es nach mancher Cocktailparty gewohnt sein mag. In solchen Fällen empfehle ich einen Sportsman, um wieder fit zu werden!"
+   ],
+   "cover": "img/u/rum-punch-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
