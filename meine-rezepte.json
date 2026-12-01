@@ -708,6 +708,28 @@
    "cover": "img/u/tequila-sunrise-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "the-one-and-only",
+   "n": "The one and only",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.the-one-and-only.3316.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "3 cl Rum weiß",
+    "1,5 cl Baileys",
+    "1,5 cl Cranberrysirup",
+    "1,5 cl Mandelsirup",
+    "4,5 cl Mangosaft",
+    "7 cl Maracujasaft"
+   ],
+   "steps": [
+    "Alle Zutaten bis auf den Cranberrysirup in einen Shaker auf Eiswürfel shaken und in ein Hurricane-Glas auf Crushed Ice abseihen. Dann den Cranberrysirup kreisförmig Floaten."
+   ],
+   "cover": "img/u/the-one-and-only-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
