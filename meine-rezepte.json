@@ -2051,6 +2051,29 @@
   "supersaftiger-apfelkuchen": {
    "cover": "img/u/supersaftiger-apfelkuchen-mx1t7cst-a0.jpg",
    "pages": []
+  },
+  "apfel-zimt-bellini": {
+   "n": "Apfel-Zimt-Bellini",
+   "port": 1,
+   "tags": [],
+   "ing": [
+    "1/4 frischer Apfel, zerstossen",
+    "2 cl Zimtsirup",
+    "2 cl Apfelliqueur",
+    "10 cl Cremant (oder anderen Schaumwein)",
+    "Zimtstange",
+    "ein paar Apfelscheiben"
+   ],
+   "steps": [
+    "Für 1 Person.",
+    "Erste drei Zutaten zusammen shaken, in ein Champagnerglas geben und mit Schaumwein auffüllen.",
+    "Zur Dekoration dünne Apfelscheiben zurechtschneiden und fächerartig auf einen Cocktailspiess aufstechen.",
+    "Den Spiess in eine Zimtstange stecken und auf das Glas legen."
+   ],
+   "cover": "G:3dlmuWnh5OvKfnmgzIE-x9KAyUMPuSnPV7aEo5s-xWj406u6GoIdamMyHy9EgHdo4IKlw-nQ-S-0j-317QRPMho",
+   "pages": [
+    "G:XhRgELa-h88FiSH_i0BDuGdtYbCF61KxaK7y5ojqyGbXZDGDbGRSjOIovJ6WbQHKtn60zb740xvXBgU_brtbtQ"
+   ]
   }
  },
  "deleted": [
