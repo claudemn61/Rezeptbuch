@@ -940,26 +940,6 @@
    "added": "2026-12-01"
   },
   {
-   "id": "aperol-spritz-original-2krp",
-   "n": "Aperol Spritz Original",
-   "folder": "cocktails",
-   "src": "",
-   "tags": [],
-   "port": 1,
-   "ing": [
-    "30 Sodawasser",
-    "60 Aperol",
-    "90 Prosecco",
-    "Dekoration: Orangenscheibe"
-   ],
-   "steps": [
-    "Zuerst die Eiswürfel in ein grosses Weinglas geben. Mit 3 Teilen Prosecco D.O.C. (90 ml) aufgiessen. 2 Teile Aperol (60 ml) und 1 Teil Soda (30 ml) dazugeben. Mit einer Orangenscheibe garnieren."
-   ],
-   "cover": "img/u/aperol-spritz-original-2krp-1.jpg",
-   "pages": [],
-   "added": "2026-12-01"
-  },
-  {
    "id": "caipirinja-original-brasil",
    "n": "Caipirinja Original Brasil",
    "folder": "cocktails",
