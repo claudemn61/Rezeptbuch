@@ -872,6 +872,38 @@
    "cover": "img/u/aperol-spritz-original-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "passion-fruit-frozen-daiquiri",
+   "n": "Passion fruit frozen Daiquiri",
+   "folder": "cocktails",
+   "src": "",
+   "tags": [],
+   "ing": [
+    "2 Maracuja(s)",
+    "1 Maracujasaft",
+    "4 Rum weiss",
+    "2 Wodka"
+   ],
+   "steps": [
+    "Zutaten",
+    "-Eine einfache Menge Wodka",
+    "-Doppeltes Mass Kokosnuss-Rum",
+    "-1 Glas frischer Maracujasaft (je nachdem, welches Glas Sie zum Servieren verwenden möchten)",
+    "-1 Glas Eis, nicht zu viel Eis, damit das Getränk frostig, aber nicht gefroren und matschig wird.",
+    "-2 Passionsfrüchte",
+    "Methode",
+    "Alle Zutaten ausser den Passionsfrüchten in einen Mixer geben und ein paar Sekunden lang pürieren.",
+    "Entfernen Sie das Fruchtfleisch einer Passionsfrucht, geben Sie es in den Cocktailmix und schütteln Sie ihn. Dies sollte erst nach dem Mixen geschehen, da die Kerne der Passionsfrüchte im Mixer körnig sind!",
+    "Die Mischung in 2 Martinigläser oder Sekttassen füllen, aber etwas Platz lassen, um eine halbe Passionsfrucht hinzuzufügen.",
+    "Eine halbe gewaschene Passionsfrucht in die Mitte des Cocktails geben",
+    "Mit einem Strohhalm und Löffel servieren und geniessen."
+   ],
+   "cover": "img/u/passion-fruit-frozen-daiquiri-1.jpg",
+   "pages": [
+    "img/u/passion-fruit-frozen-daiquiri-2.jpg"
+   ],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
