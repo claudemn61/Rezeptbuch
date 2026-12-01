@@ -400,6 +400,25 @@
    "cover": "img/u/caipirinha-original-version-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "daiquiri",
+   "n": "Daiquiri",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.daiquiri.47.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "6 cl Rum aus Kuba",
+    "2 cl Zuckersirup",
+    "3 cl Limettensaft"
+   ],
+   "steps": [
+    "Alle Zutaten im Shaker mit Eis kräftig miteinander verschütteln und den Digestif in ein Cocktailglas abseihen. Tipp: Limettensaft möglichst frisch verwenden."
+   ],
+   "cover": "img/u/daiquiri-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
