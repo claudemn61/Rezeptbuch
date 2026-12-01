@@ -295,6 +295,30 @@
    "cover": "img/u/american-red-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "aperol-sling",
+   "n": "Aperol Sling",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.aperol-sling.4163.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "3 dash Angostura Bitter",
+    "6 cl Aperol",
+    "1 cl Cassislikör",
+    "1 cl Cranberrylikör",
+    "1 cl Cointreau",
+    "3 cl Limettensaft",
+    "Orange(n)",
+    "3-4 cl Sodawasser"
+   ],
+   "steps": [
+    "Alle Zutaten mit Eiswüfeln im Shaker kurz und kräftig schütteln. In ein Longdrinkglas abseihen und mit Soda auffüllen."
+   ],
+   "cover": "img/u/aperol-sling-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
