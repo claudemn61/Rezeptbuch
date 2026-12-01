@@ -256,6 +256,26 @@
    "cover": "img/u/amaretto-sour-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "amaretto-sunrise",
+   "n": "Amaretto Sunrise",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.amaretto-sunrise.1970.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "5 cl Amaretto",
+    "1 cl Erdbeersirup",
+    "8 cl Mangosaft",
+    "6 cl Bananensaft"
+   ],
+   "steps": [
+    "Alle Zutaten (außer dem Sirup) im Shaker auf ein paar Eiswürfeln mixen und ins Glas geben. Dann vorsichtig den Sirup hinzufügen und ein bisschen rühren für die bekannte Sunrise-Optik."
+   ],
+   "cover": "img/u/amaretto-sunrise-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
