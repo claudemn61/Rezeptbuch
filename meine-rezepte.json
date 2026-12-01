@@ -276,6 +276,25 @@
    "cover": "img/u/amaretto-sunrise-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "american-red",
+   "n": "American Red",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.american-red.2750.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "4 cl Bourbon Whiskey",
+    "1 cl Erdbeersirup",
+    "Ginger Ale"
+   ],
+   "steps": [
+    "Den Bourbon mit Erdbeersirup im Mixglas auf Eis rühren und in einen Tumbler auf frische Eiscubes abseihen. Dann mit Ginger Ale auffüllen."
+   ],
+   "cover": "img/u/american-red-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
