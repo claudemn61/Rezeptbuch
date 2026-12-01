@@ -792,6 +792,27 @@
    "cover": "img/u/hugo-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "paloma",
+   "n": "Paloma",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.paloma.4780.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "5 cl Tequila Silver",
+    "8 cl Grapefruitsaft",
+    "1 cl Limettensaft",
+    "4 cl Sodawasser",
+    "Salz"
+   ],
+   "steps": [
+    "Longdrinkglas mit Salzrand und Eis füllen, Tequila und Limettensaft eingießen, mit Grapefruitsaft und Soda auffüllen."
+   ],
+   "cover": "img/u/paloma-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
