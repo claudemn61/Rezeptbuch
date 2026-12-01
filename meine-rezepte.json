@@ -540,6 +540,28 @@
    "cover": "img/u/highball-hc3-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "mai-tai",
+   "n": "Mai Tai",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.mai-tai.831.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "3 cl Rum aus Jamaika",
+    "3 cl Rum aus Martinique",
+    "1.5 cl Curaçao Dry Orange",
+    "0.75 cl Mandelsirup",
+    "0.75 cl Zuckersirup",
+    "2 cl Limettensaft"
+   ],
+   "steps": [
+    "Alle Zutaten im Shaker mit viel Crushed Ice kräftig schütteln, dann alles in ein großes Becherglas samt dem zerstossenem Eis abgiessen. Zusätzlich noch mit Crushed Ice bis zum Glasrand auffüllen. Wenn noch ein spezielles Aroma gewünscht ist, können 2 frische Minzeblätter im Shaker mit gemixt werden."
+   ],
+   "cover": "img/u/mai-tai-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
