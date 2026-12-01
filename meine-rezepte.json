@@ -319,6 +319,25 @@
    "cover": "img/u/aperol-sling-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "aperol-sour",
+   "n": "Aperol-Sour",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.aperol-sour.223.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "4 cl Aperol",
+    "2 cl Zuckersirup",
+    "4 cl Zitronensaft"
+   ],
+   "steps": [
+    "Den Shaker zu 3/4 mit Eis füllen und alle Zutaten beigeben. Kräftig shaken und mit Eis in ein Whiskeyglas füllen. Einen kurzen Trinkhalm ins Glas geben, fertig!"
+   ],
+   "cover": "img/u/aperol-sour-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
