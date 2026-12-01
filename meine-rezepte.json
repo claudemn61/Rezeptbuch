@@ -813,6 +813,24 @@
    "cover": "img/u/paloma-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "porto-tonic",
+   "n": "Porto Tonic",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.porto-tonic.4793.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "6 cl Portwein rot",
+    "12 cl Tonic Water"
+   ],
+   "steps": [
+    "Ein Ballonglas mit Eis füllen, den Portwein eingießen und mit Tonic Water auffüllen. Mit einer Orangenzeste aromatisieren."
+   ],
+   "cover": "img/u/porto-tonic-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
