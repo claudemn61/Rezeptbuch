@@ -670,6 +670,25 @@
    "cover": "img/u/sangria-itn1-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "tequila-sour",
+   "n": "Tequila Sour",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.tequila-sour.800.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "3 cl Zitronensaft",
+    "5 cl Tequila Silver",
+    "1,5 cl Zuckersirup"
+   ],
+   "steps": [
+    "Die Zutaten im Shaker mit einigen Eiswürfeln kräftig schütteln und in ein Becherglas abseihen."
+   ],
+   "cover": "img/u/tequila-sour-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
