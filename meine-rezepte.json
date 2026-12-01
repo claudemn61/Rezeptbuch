@@ -751,6 +751,26 @@
    "cover": "img/u/whiskey-sour-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "aperol-spritz",
+   "n": "Aperol Spritz",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.aperol-spritz.4531.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "6 cl Aperol",
+    "9 cl Prosecco",
+    "3 cl Sodawasser",
+    "1 Scheibe Orange(n)"
+   ],
+   "steps": [
+    "Ein grosses Weinglas mit reichlich Eiswürfeln füllen. Zuerst den Aperol, dann den Prosecco eingiessen und mit einem Spritzer Sodawasser auffüllen. Kurz verrühren und mit einer Orangenscheibe garnieren."
+   ],
+   "cover": "img/u/aperol-spritz-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
