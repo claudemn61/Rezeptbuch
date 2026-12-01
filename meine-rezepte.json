@@ -361,6 +361,26 @@
    "cover": "img/u/before-sunset-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "caipirinha",
+   "n": "Caipirinha",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.caipirinha.128.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "6 cl Cachaca",
+    "1 Limette(n)",
+    "4 BL Rohrzucker weiß",
+    "2 cl Lime Juice"
+   ],
+   "steps": [
+    "Limetten: Die beiden Limetten halbieren, dann jeweils die Hälften vierteln. Die Limettenachtel dann in ein Caipirinhaglas (mit festem, stabilen Boden) geben, dazu einige Löffel Rohrzucker und mit einem Holzstößel zerdrücken. Wer keinen weißen Rohrzucker hat, kann auch braunen verwenden. Auffüllen: Das Caipirinha-Glas bis fast oben hin mit Crushed Ice füllen, dann einen guten Schuss Roses Lime Juice daraufgeben. Mit Canario oder einem anderen guten Cachaca (am bekanntesten dürfte wohl Pitu sein) bis zum Rand auffüllen und einen gekürzten, dicken schwarzen Strohhalm ins Glas geben. Servieren: Mit dem Trinkhalm vor dem Servieren kräftig umrühren, von unten nach oben, damit der Zucker etwas aufgewirbelt wird. Wer mag, kann jetzt noch etwas Ruhrzucker zusätzlich oben auf dem Drink verteilen."
+   ],
+   "cover": "img/u/caipirinha-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
