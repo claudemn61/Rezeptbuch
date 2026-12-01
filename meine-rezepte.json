@@ -237,6 +237,25 @@
    "pages": [],
    "added": "2026-11-20",
    "port": 12
+  },
+  {
+   "id": "amaretto-sour",
+   "n": "Amaretto Sour",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.amaretto-sour.514.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "5 cl Amaretto",
+    "3 cl Zitronensaft",
+    "2 cl Orangensaft"
+   ],
+   "steps": [
+    "Alle Zutaten mit Eis shaken und abseihen in einen Tumbler, gefüllt mit ein paar Eiswürfeln. Ist der Zitronensaft frisch gepreßt so sollte er besser 2:1 verdünnt werden."
+   ],
+   "cover": "img/u/amaretto-sour-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
