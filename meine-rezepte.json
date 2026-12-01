@@ -582,6 +582,28 @@
    "cover": "img/u/margarita-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "mojito",
+   "n": "Mojito",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.mojito.55.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "1 Limette(n)",
+    "4 cl Sodawasser",
+    "6 cl Rum weiß",
+    "1.5 cl Zuckersirup",
+    "3 BL Rohrzucker weiß",
+    "0 Minze, frisch"
+   ],
+   "steps": [
+    "Etwa 6 frische Minzeblätter zusammen mit 2-3 Barlöffeln weissem Rohrzucker und dem Saft von einer Limette (ca. 3-4 cl) in ein Glas geben. Mit Hilfe eines Holzstössels wird die Minze etwas zerdrückt, damit sich das Aroma besser im Drink verteilt. Dann Ice Cubes und Kubanischen Rum dazu, mit Soda auffüllen und kurz verrühren. Mixvarianten: Ein guter kubanischer Rum ist Havana Club. Ich mixe meine Mojitos inzwischen mit Havana Club 7 Jahre, der Havana Club Especial mit seinen 5 Jahren passt aber auch. Traditionell wird der Mojito in Kuba mit weißem Rum gemixt."
+   ],
+   "cover": "img/u/mojito-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
