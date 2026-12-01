@@ -338,6 +338,29 @@
    "cover": "img/u/aperol-sour-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "before-sunset",
+   "n": "Before Sunset",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.before-sunset.1707.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "4 cl Rum weiß",
+    "1 cl Guavensirup",
+    "2 cl Mangosaft",
+    "2 cl Maracujasaft",
+    "2 cl Bananensaft",
+    "2 cl Limettensaft",
+    "Bitter Lemon"
+   ],
+   "steps": [
+    "Rum, Saft und Sirup mit 2-4 Eiswürfeln in den Shaker geben, kräftig shaken und in das zu einem Drittel mit Crushed Ice gefüllte Glas abseihen. Den Rest mit Bitter Lemon auffüllen. Tipp: Limettensaft möglichst frisch verwenden."
+   ],
+   "cover": "img/u/before-sunset-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
