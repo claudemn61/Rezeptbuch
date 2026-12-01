@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const APP_VERSION = '1.11.2';
+const APP_VERSION = '2.0.0';
 
 /* ---------- Hilfsfunktionen ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -472,7 +472,7 @@ function findRecipeLd(node) {
   if (!node || typeof node !== 'object') return null;
   if (Array.isArray(node)) { for (const x of node) { const r = findRecipeLd(x); if (r) return r; } return null; }
   const t = [].concat(node['@type'] || []);
-  if (t.includes('Recipe')) return node;
+  if (t.includes('Recipe') || Array.isArray(node.recipeIngredient)) return node;
   return findRecipeLd(node['@graph']) || null;
 }
 function stepsFromLd(v, out) {
@@ -482,12 +482,19 @@ function stepsFromLd(v, out) {
   if ([].concat(v['@type'] || []).includes('HowToSection')) { if (v.name) out.push(plain(v.name)); stepsFromLd(v.itemListElement, out); return; }
   const x = plain(v.text || v.name); if (x) out.push(x);
 }
+/* Zubereitung aus dem Seitentext, wenn die Seite sie nicht als Daten mitliefert (Abschnitt «Zubereitung …» bis zur nächsten Überschrift) */
+function htmlSteps(html) {
+  const m = html.match(/<h[23][^>]*>[^<]*(?:Zubereitung|selber mixen|selber machen|mixt du|machst du)[^<]*<\/h[23]>([\s\S]*?)(?=<h[1-3][\s>]|$)/i);
+  if (!m) return [];
+  return m[1].replace(/<\/(p|li|div)>|<br\s*\/?>/gi, '\n').split('\n').map(plain).filter(Boolean);
+}
 function recipeFromHtml(html) {
   const re = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi; let m;
   while ((m = re.exec(html))) {
     let d; try { d = JSON.parse(m[1].trim()); } catch { continue; }
     const r = findRecipeLd(d); if (!r) continue;
     const steps = []; stepsFromLd(r.recipeInstructions, steps);
+    if (!steps.length) htmlSteps(html).forEach(x => steps.push(x));
     const ing = [].concat(r.recipeIngredient || r.ingredients || []).map(plain).filter(Boolean);
     if (!ing.length && !steps.length) continue;
     const ym = [].concat(r.recipeYield || []).map(String).join(' ').match(/\d+/);
@@ -578,7 +585,7 @@ async function extractFromText(txt, status) {
   return rec;
 }
 
-function openImport() {
+function openImport(opts = {}) {
   const o = document.createElement('div'); o.className = 'sheet-bg';
   document.body.appendChild(o);
   const sheet = inner => { o.innerHTML = `<div class="sheet imp" role="dialog" aria-label="Rezept importieren">${inner}</div>`; };
@@ -650,7 +657,7 @@ function openImport() {
       const n = $('#r-n', o).value.trim();
       const msg = $('#i-msg', o);
       if (!n) { msg.textContent = 'Bitte einen Namen eingeben.'; return; }
-      const chosen = await pickFolders(sugg);
+      const chosen = opts.folder ? [opts.folder] : await pickFolders(sugg);
       if (!chosen) return;
       const btn = $('#r-save', o); btn.disabled = true; btn.textContent = 'Speichere …'; msg.textContent = '';
       let id = slug(n) || 'rezept'; if (byId[id]) id += '-' + Date.now().toString(36).slice(-4);
@@ -660,7 +667,7 @@ function openImport() {
       const files = order.map((i, n) => ({ path: `img/u/${id}-${n + 1}.jpg`, b64: images[i].split(',')[1] }));
       const out = {
         id, n, folder: chosen[0], src: srcUrl || '',
-        tags: $('#r-t', o).value.split(',').map(x => x.trim()).filter(Boolean), port: Math.min(99, Math.max(0, parseInt($('#r-p', o).value, 10) || 0)) || undefined,
+        tags: $('#r-t', o).value.split(',').map(x => x.trim()).filter(Boolean), port: Math.min(99, Math.max(0, parseInt($('#r-p', o).value, 10) || 0)) || (opts.folder === CD_FOLDER ? 1 : undefined),
         ing: lines('#r-i'), steps: lines('#r-s'),
         cover: files[0] ? files[0].path : '', pages: files.slice(1).map(f => f.path), added: new Date().toISOString().slice(0, 10)
       };
@@ -699,6 +706,7 @@ function openImport() {
         rec = await askClaude([{ type: 'text', text: recipePrompt() + '\n\nSeitentext:\n' + pageText(html) }]);
         if (!(rec.ing || []).length && !(rec.steps || []).length) throw new Error('Auf der Seite wurde kein Rezept gefunden');
       }
+      if (opts.folder === CD_FOLDER) { rec.n = cdTitle(rec.n); if (!rec.port) rec.port = 1; }
       busy('Foto wird geladen …');
       const imgs = [];
       for (const u of imageUrlsFromHtml(html, url).slice(0, 1)) { const d = await fetchImage(u); if (d) imgs.push(d); }
@@ -735,7 +743,7 @@ function openImport() {
     }
   });
   o.addEventListener('change', e => { if (e.target.id === 'i-file' && e.target.files.length) fromPhotos([...e.target.files]); });
-  start();
+  if (opts.url) { mode = 'link'; fromLink(opts.url); } else start();
 }
 
 /* Grösstes eingebettetes JPEG-Foto aus einem PDF holen (ohne PDF-Bibliothek: DCT-Streams direkt auslesen) */
@@ -1147,6 +1155,117 @@ function applySize() {
   $$('#sizeseg [data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === cfg.size));
 }
 
+/* ---------- Cocktails: Direktimport von cocktaildreams.de ---------- */
+const CD_FOLDER = 'cocktails', CD_BASE = 'https://www.cocktaildreams.de';
+const CD_FAVS = [['Amaretto Sour', 'amaretto-sour.514'], ['Amaretto Sunrise', 'amaretto-sunrise.1970'], ['American Red', 'american-red.2750'], ['Aperol Sling', 'aperol-sling.4163'], ['Aperol-Sour', 'aperol-sour.223'], ['Before Sunset', 'before-sunset.1707'], ['Caipirinha', 'caipirinha.128'], ['Caipirinha (Original Version)', 'caipirinha-original-version.3862'], ['Daiquiri', 'daiquiri.47'], ['Dinghi'], ['Feuerzangen-Bowle'], ['Frozen Daiquiri', 'frozen-daiquiri.93'], ['Gin Tonic'], ['Glühwein'], ['Highball HC3'], ['Mai Tai'], ['Mango Flirt'], ['Margarita', 'margarita.186'], ['Mojito', 'mojito.55'], ['Prosecco Wunderbar'], ['Rum Punch'], ['Sangria'], ['Tequila Sour'], ['Tequila Sunrise'], ['The one and only'], ['Whiskey Sour', 'whiskey-sour.712'], ['Aperol Spritz'], ['Hugo'], ['Whiskey Gingerale'], ['Paloma'], ['Porto Tonic'], ['Aperol Spritz Original']];
+const cdUrl = k => CD_BASE + '/cooldrinks/cocktailrezept.' + k + '.html';
+const cdNorm = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
+const cdTitle = n => String(n || '').replace(/\s*[-–|]\s*(Top\s+)?Cocktail Rezept.*$/i, '').replace(/\s+(Cocktail\s+)?Rezept(\s+&.*)?$/i, '').trim() || n;
+const cdBar = () => `<div class="cdbar"><button type="button" class="chip big" id="cd-open">🍸 Von cocktaildreams.de importieren</button></div>`;
+function cdParse(html) {
+  const out = [], re = /<a\b[^>]*href=["']([^"']*cocktailrezept\.([^"']+?)\.(\d+)\.html)["'][^>]*>([\s\S]*?)<\/a>/gi; let m;
+  while ((m = re.exec(html))) {
+    let name = plain(m[4]).replace(/↔\s*Zutaten.*$/i, '').trim();
+    if (!name) { try { name = decodeURIComponent(m[2]); } catch { name = m[2]; } name = name.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()); }
+    out.push([name, m[2] + '.' + m[3]]);
+  }
+  return out;
+}
+/* Verzeichnis aller Rezepte (Name + Schlüssel) von cocktaildreams.de; 30 Tage auf dem Gerät gemerkt */
+async function cdIndex(progress) {
+  const c = store.get('rb_cdidx', null);
+  if (c && c.ix && c.ix.length && Date.now() - c.t < 30 * 864e5) return c.ix;
+  const map = new Map(), seen = new Set(), queue = [CD_BASE + '/cocktails/alle-cocktails/'];
+  while (queue.length && seen.size < 40) {
+    const u = queue.shift(); if (seen.has(u)) continue; seen.add(u);
+    if (progress) progress(seen.size, map.size);
+    let html; try { html = await fetchPage(u); } catch (e) { if (seen.size === 1) throw e; continue; }
+    cdParse(html).forEach(([n, k]) => { const id = k.split('.').pop(); if (!map.has(id) || map.get(id)[0].length < n.length) map.set(id, [n, k]); });
+    const re = /href=["']([^"'#?]*\/cocktails\/alle-cocktails\/[^"'#?]+)["']/gi; let m;
+    while ((m = re.exec(html))) { try { const a = new URL(m[1], u).href; if (!seen.has(a) && !queue.includes(a)) queue.push(a); } catch {} }
+  }
+  const ix = [...map.values()];
+  if (ix.length) { try { store.set('rb_cdidx', { t: Date.now(), ix }); } catch {} }
+  return ix;
+}
+function cdFind(ix, q) {
+  const t = cdNorm(q).split(' ').filter(Boolean); if (!t.length) return [];
+  return ix.filter(([n]) => { const h = cdNorm(n); return t.every(x => h.includes(x)); }).sort((a, b) => a[0].length - b[0].length).slice(0, 40);
+}
+const cdHave = k => { const id = String(k).split('.').pop(); return R.some(r => r.src && r.src.includes('.' + id + '.html')); };
+/* Einen Cocktail ohne Rückfrage holen und im Ordner «Cocktails» speichern */
+async function cdImport(url, used) {
+  const html = await fetchPage(url);
+  let rec = recipeFromHtml(html);
+  if (!rec && lsGet('rb_akey')) rec = await askClaude([{ type: 'text', text: recipePrompt() + '\n\nSeitentext:\n' + pageText(html) }]);
+  if (!rec || (!(rec.ing || []).length && !(rec.steps || []).length)) throw new Error('kein Rezept auf der Seite');
+  const n = cdTitle(rec.n); let id = slug(n) || 'cocktail'; if (byId[id] || used.has(id)) id += '-' + Date.now().toString(36).slice(-4); used.add(id);
+  const files = [];
+  for (const u of imageUrlsFromHtml(html, url).slice(0, 1)) { const d = await fetchImage(u); if (d) files.push({ path: `img/u/${id}-1.jpg`, b64: d.split(',')[1] }); }
+  const out = { id, n, folder: CD_FOLDER, src: url, tags: [], port: 1, ing: rec.ing || [], steps: rec.steps || [], cover: files[0] ? files[0].path : '', pages: [], added: new Date().toISOString().slice(0, 10) };
+  await saveUserRecipe(out, files);
+  cfg.assign[id] = [CD_FOLDER];
+  return out;
+}
+async function cdFavs(say) {
+  const haveN = new Set(R.filter(r => foldersOf(r).includes(CD_FOLDER)).map(r => cdNorm(r.n))), used = new Set();
+  let ok = 0, skip = 0; const bad = [];
+  try {
+    for (let i = 0; i < CD_FAVS.length; i++) {
+      const [name, key] = CD_FAVS[i];
+      say(`⏳ ${i + 1} von ${CD_FAVS.length}: ${name} …`);
+      if (haveN.has(cdNorm(name)) || (key && cdHave(key))) { skip++; continue; }
+      try {
+        let k = key;
+        if (!k) { const ix = await cdIndex(); const h = cdFind(ix, name).find(x => cdNorm(x[0]) === cdNorm(name)); if (!h) throw new Error('nicht im Verzeichnis'); k = h[1]; if (cdHave(k)) { skip++; continue; } }
+        await cdImport(cdUrl(k), used); ok++;
+      } catch (e) { bad.push(name + ' (' + e.message + ')'); }
+    }
+  } finally { persist(); }
+  return { ok, skip, bad };
+}
+function openCocktails() {
+  const o = document.createElement('div'); o.className = 'sheet-bg';
+  o.innerHTML = `<div class="sheet imp full" role="dialog" aria-label="Cocktails von cocktaildreams.de"><h3>🍸 cocktaildreams.de</h3>
+    <label>Cocktail suchen<input id="cd-q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. Mojito, oder Link einfügen"></label>
+    <p class="note tiny" id="cd-st">Verzeichnis wird geladen …</p>
+    <div class="cdres" id="cd-res"></div>
+    <p class="note tiny"><a href="${CD_BASE}/cocktails/alle-cocktails/" target="_blank" rel="noopener">cocktaildreams.de öffnen ↗</a></p>
+    <div class="acts"><button type="button" class="chip" id="cd-fav">⭐ Meine 32 Favoriten holen</button><button type="button" class="chip" id="cd-close">Schliessen</button></div></div>`;
+  document.body.appendChild(o);
+  const st = $('#cd-st', o), res = $('#cd-res', o), q = $('#cd-q', o);
+  let ix = [], busyOn = false;
+  const draw = () => {
+    const v = q.value.trim(); if (!v) { res.innerHTML = ''; return; }
+    const link = linkFromText(v);
+    if (link && /cocktaildreams\.de/i.test(link)) { res.innerHTML = `<div class="cdrow"><button type="button" class="chip on" data-cdurl="${esc(link)}">Diesen Link importieren</button></div>`; return; }
+    const hits = cdFind(ix, v);
+    const g = `https://www.google.com/search?q=${encodeURIComponent('site:cocktaildreams.de ' + v)}`;
+    res.innerHTML = hits.map(([n, k]) => `<div class="cdrow"><button type="button" class="chip cdgo" data-cdk="${esc(k)}">${cdHave(k) ? '✓ ' : ''}${esc(n)}</button><a class="cdext" href="${esc(cdUrl(k))}" target="_blank" rel="noopener" aria-label="Auf cocktaildreams.de ansehen">↗</a></div>`).join('')
+      + `<p class="note tiny">${hits.length ? '' : 'Kein Treffer im Verzeichnis. '}<a href="${esc(g)}" target="_blank" rel="noopener">Auf cocktaildreams.de suchen ↗</a> und den Link hier einfügen.</p>`;
+  };
+  cdIndex((a, b) => { st.textContent = `Verzeichnis wird geladen … (${b} Rezepte)`; }).then(x => { ix = x; st.textContent = x.length ? `✓ ${x.length} Rezepte im Verzeichnis` : 'Verzeichnis leer – bitte den Link eines Rezepts einfügen.'; draw(); })
+    .catch(e => { st.textContent = '⚠ ' + e.message + ' · Link eines Rezepts einfügen geht trotzdem.'; });
+  q.addEventListener('input', draw);
+  o.addEventListener('click', async e => {
+    if (busyOn) return;
+    if (e.target === o || e.target.closest('#cd-close')) { o.remove(); return; }
+    const b = e.target.closest('[data-cdk],[data-cdurl]');
+    if (b) { const url = b.dataset.cdurl || cdUrl(b.dataset.cdk); o.remove(); openImport({ url, folder: CD_FOLDER }); return; }
+    if (e.target.closest('#cd-fav')) {
+      if (!getToken()) { st.textContent = '⚠ GitHub-Token fehlt (Einstellungen).'; return; }
+      if (!lsGet('rb_worker')) { st.textContent = '⚠ Kein Link-Dienst hinterlegt (Einstellungen → Import).'; return; }
+      busyOn = true; res.innerHTML = '';
+      try {
+        const r = await cdFavs(t => { st.textContent = t; });
+        st.textContent = `✓ Fertig. ${r.ok} geholt${r.skip ? ' · ' + r.skip + ' schon vorhanden' : ''}${r.bad.length ? ' · nicht geholt (' + r.bad.length + '): ' + r.bad.join('; ') : ''}`;
+      } catch (err) { st.textContent = '⚠ ' + err.message; }
+      busyOn = false; refresh();
+    }
+  });
+  q.focus();
+}
+
 /* ---------- Startbildschirm & Ordnerseiten ---------- */
 
 function tileHtml(f) {
@@ -1169,13 +1288,18 @@ function layoutsFor(n) {
   if (n === 7) t.push(L('b7', '1 breite oben + 6', 3, 3, [[0, 0, 3, 1], ...lgrid(3, 6, 1)]), L('h7', '1 hohe links + 6 (2 Spalten)', 3, 3, [[0, 0, 1, 3], ...lgrid(2, 6, 0, 1)]), L('t7', '1 hohe links + 6 (3 Spalten)', 4, 2, [[0, 0, 1, 2], ...lgrid(3, 6, 0, 1)]));
   if (n === 8) t.push(L('g8', '4 × 2', 4, 2, lgrid(4, 8)), L('m8', '2 gross + 6', 6, 6, [[0, 0, 3, 2], [3, 0, 3, 2], ...Array.from({ length: 6 }, (_, i) => [(i % 3) * 2, 2 + Math.floor(i / 3) * 2, 2, 2])]));
   if (n === 9) t.push(L('g9', '3 × 3', 3, 3, lgrid(3, 9)), L('t9', '1 hohe + 8', 5, 2, [[0, 0, 1, 2], ...lgrid(4, 8, 0, 1)]));
+  if (n === 10) t.push(L('w10', '3 × 3 + 1 breite', 3, 4, [...lgrid(3, 9), [0, 3, 3, 1]]));
   if (n >= 10) [3, 4, 5].forEach(c => t.push(L('c' + c, c + ' Spalten', c, Math.ceil(n / c), lgrid(c, n))));
   return t;
 }
 const gridKey = p => p || 'root';
 const shownKids = parent => kids(parent).filter(f => f.show);
 const gridCount = parent => shownKids(parent).length + (parent ? 0 : 1);
-const activeLayout = parent => { const s = cfg.layouts[gridKey(parent)]; if (!s || s.n !== gridCount(parent)) return null; return layoutsFor(s.n).find(l => l.id === s.id) || null; };
+const activeLayout = parent => {
+  const s = cfg.layouts[gridKey(parent)], n = gridCount(parent);
+  if (s && s.n === n) return layoutsFor(n).find(l => l.id === s.id) || null; /* id «off» = bewusst ausgeschaltet */
+  return !parent && n === 10 ? layoutsFor(10)[0] : null; /* Standard für 10 Kacheln auf Home: letzte quer */
+};
 function fitLayout() {
   const t = $('#tiles.lay'); if (!t) return;
   const cols = Number(t.dataset.cols), gap = 8, u = (t.clientWidth - gap * (cols - 1)) / cols;
@@ -1615,7 +1739,7 @@ function renderList() {
   const inFolder = !state.q && FB[state.filter];
   if (!state.q && state.filter === 'abc' && !state.letter) { countEl.textContent = R.length; clearEl.hidden = true; view.innerHTML = letterBar(); return; }
   const abcHead = !state.q && state.filter === 'abc' ? letterBar() : '';
-  const head = (inFolder || !res.length ? '' : `<div class="vrow">${rviewBtn()}</div>`) + (abcHead || (inFolder ? `<nav class="crumbs">${FB[state.filter] && !FB[state.filter].parent ? `<button type="button" class="chip libbtn" data-lib="${esc(state.filter)}" aria-label="Basiswissen" title="Basiswissen">📚</button>` : ''}${res.length ? rviewBtn() : ''}${state.edit ? '<button type="button" class="chip upbtn" data-up aria-label="Zurück">‹ Zurück</button>' : ''}<a href="#" data-crumb="">Start</a>${pathOf(state.filter).map((f, i, a) => ' › ' + (i < a.length - 1 ? `<a href="#" data-crumb="${esc(f.id)}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`)).join('')}</nav>${barHtml()}${tilesBlock(state.filter)}` : ''));
+  const head = (inFolder || !res.length ? '' : `<div class="vrow">${rviewBtn()}</div>`) + (abcHead || (inFolder ? `<nav class="crumbs">${FB[state.filter] && !FB[state.filter].parent ? `<button type="button" class="chip libbtn" data-lib="${esc(state.filter)}" aria-label="Basiswissen" title="Basiswissen">📚</button>` : ''}${res.length ? rviewBtn() : ''}${state.edit ? '<button type="button" class="chip upbtn" data-up aria-label="Zurück">‹ Zurück</button>' : ''}<a href="#" data-crumb="">Start</a>${pathOf(state.filter).map((f, i, a) => ' › ' + (i < a.length - 1 ? `<a href="#" data-crumb="${esc(f.id)}">${esc(f.name)}</a>` : `<b>${esc(f.name)}</b>`)).join('')}</nav>${state.filter === CD_FOLDER && !state.edit ? cdBar() : ''}${barHtml()}${tilesBlock(state.filter)}` : ''));
   countEl.textContent = res.length === R.length ? R.length : res.length + '/' + R.length;
   clearEl.hidden = !state.q;
   if (state.edit && inFolder) { view.innerHTML = `<section class="home editing">${head}</section>`; setSync(sync.msg, sync.kind); return; }
@@ -1851,6 +1975,7 @@ view.addEventListener('click', e => {
   if (tile && tile.classList.contains('add')) return;
   if (tile) { state.filter = tile.dataset.folder; state.browse = true; renderFilters(); refresh(); window.scrollTo(0, 0); return; }
   if (e.target.closest('#libhome')) { openLib('_all'); return; }
+  if (e.target.closest('#cd-open')) { openCocktails(); return; }
   if (e.target.closest('#random')) { openRandom(); return; }
   const back = e.target.closest('#back');
   if (back) { history.length > 1 ? history.back() : (location.hash = ''); return; }
@@ -1954,7 +2079,7 @@ const onSet = async e => {
   const rz = e.target.closest('#rsizeseg [data-rsize]');
   if (rz) { cfg.rsize = rz.dataset.rsize; store.set('rb_rsize', cfg.rsize); applySize(); return; }
   const gb = e.target.closest('#gridseg [data-grid]');
-  if (gb) { if (gb.dataset.grid === 'off') { delete cfg.layouts[gridKey(null)]; store.set('rb_layouts', cfg.layouts); refresh(); updGrid(); } else openGrid(null); return; }
+  if (gb) { if (gb.dataset.grid === 'off') { cfg.layouts[gridKey(null)] = { n: gridCount(null), id: 'off' }; store.set('rb_layouts', cfg.layouts); refresh(); updGrid(); } else openGrid(null); return; }
   if (sz) { cfg.size = sz.dataset.size; store.set('rb_size', cfg.size); applySize(); return; }
   const ph = e.target.closest('#photoseg [data-photos]');
   if (ph) { cfg.photos = ph.dataset.photos === '1'; store.set('rb_photos', cfg.photos); applySize(); refresh(); return; }

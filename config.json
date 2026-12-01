@@ -345,6 +345,14 @@
    "parent": null,
    "show": true,
    "photo": "christmas-old-fashioned"
+  },
+  {
+   "id": "cocktails",
+   "name": "Cocktails",
+   "icon": "🍸",
+   "color": "#7a4b3a",
+   "parent": null,
+   "show": true
   }
  ],
  "docs": {
