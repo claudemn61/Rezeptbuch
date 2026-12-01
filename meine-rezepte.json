@@ -521,6 +521,25 @@
    "cover": "img/u/gluhwein-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "highball-hc3",
+   "n": "Highball HC3",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.highball-hc3.1913.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "4 cl Rum weiß",
+    "1 Stück Zitronenschale",
+    "Ginger Ale"
+   ],
+   "steps": [
+    "Eiswürfel oder Crushed Ice in ein Glas geben, Rum 'rübergießen. Anschließend die Zitronenschale ins Glas abspritzen und die Schale in das Glas geben. Abschließend mit Ginger Ale auffüllen."
+   ],
+   "cover": "img/u/highball-hc3-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
