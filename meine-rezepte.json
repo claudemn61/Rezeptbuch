@@ -689,6 +689,25 @@
    "cover": "img/u/tequila-sour-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "tequila-sunrise",
+   "n": "Tequila Sunrise",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.tequila-sunrise.162.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "4 cl Tequila Silver",
+    "2 cl Grenadine",
+    "0 Orangensaft"
+   ],
+   "steps": [
+    "Ein Klassiker unter den tropischen Drinks und mit Tequila gemixt, einer der beliebtesten Spirituosen unserer Zeit... :-) Einige große Eiswürfel in ein Longdrinkglas geben, den Tequila dazu und mit Orangensaft auffüllen. Zum Schluß Grenadine dazugeben und mit einem schwarzen Trinkhalm gerade so wenig umrühren, daß man den Sonnenaufgang im Glas noch sieht."
+   ],
+   "cover": "img/u/tequila-sunrise-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
