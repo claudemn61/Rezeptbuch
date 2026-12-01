@@ -463,6 +463,25 @@
    "cover": "img/u/feuerzangen-bowle-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "frozen-daiquiri",
+   "n": "Frozen Daiquiri",
+   "folder": "cocktails",
+   "src": "https://www.cocktaildreams.de/cooldrinks/cocktailrezept.frozen-daiquiri.93.html",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "5 cl Rum weiß",
+    "3 BL Zucker",
+    "2,5 cl Limettensaft"
+   ],
+   "steps": [
+    "Alle Zutaten, außer der Limettenscheibe, werden im Mixer mit ca. einer halben Tasse zerstoßenem Eis gemixt. Bei niedriger Stufe schaumig rühren und in ein gekühltes Sektglas gießen. Etwas kubanischer wird dieser Drink, wenn man einen gescheiten Havana Club Rum verwendet, den es in verschiedenen Reifegraden von 3 bis 7 Jahre gibt."
+   ],
+   "cover": "img/u/frozen-daiquiri-1.jpg",
+   "pages": [],
+   "added": "2026-12-01"
   }
  ],
  "overrides": {
