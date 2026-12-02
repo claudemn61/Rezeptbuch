@@ -2135,6 +2135,38 @@
     "G:VZfJOikOejkQE-H22RbeYRDLQXnL2wNI3k4_5ntcfayRjRNt83U8owvbfHEhm1YnLewmov6JqcqwSyBcoEpGLGJ5b4BCiDiivA",
     "G:xri_FeXdkO-FiWlCPUXWhH_fHtOuOtZK84u0dUusYrlBIZFb2uWt8a-sL-i6JPKRJ38cdi6Ee3hUDO8C0Pwe20GbpRx2hVkqLnk"
    ]
+  },
+  "asiatischer-fried-rice": {
+   "n": "Asiatischer Fried Rice",
+   "port": 4,
+   "tags": [],
+   "ing": [
+    "250 g Langkornreis, z. B. Basmati",
+    "1 Zwiebel, in Streifen",
+    "2 Knoblauchzehen, in feinen Scheiben",
+    "3 cm Ingwer, fein gehackt",
+    "1 rote Peperoni, in Streifen",
+    "1 EL Rapsöl",
+    "4 Eier, verquirlt",
+    "100 g tiefgekühlte Erbsli, angetaut",
+    "100 g geräucherte Trutenbrust in Streifen oder gekochte Pouletbruststreifen",
+    "3-4 EL Sojasauce",
+    "1 EL Ketchup",
+    "1 Zitrone oder Limette, in Schnitzen",
+    "100 g Cashewkerne, geröstet"
+   ],
+   "steps": [
+    "Zubereiten ca. 45 Minuten.",
+    "Reis nach Verpackungsangabe zubereiten.",
+    "Zwiebel und alle Zutaten bis und mit Peperoni im Wok oder in einer weiten Bratpfanne im heissen Öl anbraten. Eier beigeben und ca. 3 Minuten rührbraten. Reis beigeben, ca. 4 Minuten rührbraten. Erbsli, Trutenbrust oder Pouletbruststreifen, Sojasauce und Ketchup beigeben, mischen.",
+    "Mit Zitronenschnitzen und Cashewkernen garnieren. Nach Belieben mit Sojasauce servieren.",
+    "Tipp: Lässt sich gut am Vortag zubereiten. Schmeckt kalt oder aufgewärmt."
+   ],
+   "cover": "img/u/asiatischer-fried-rice-mx5tntlz-1.jpg",
+   "pages": [
+    "G:9dvlrYtYPfxLRdZeJ4O3MbtcMPyoNysqJOZMHeAlWusnq5_iuV_CxvsvHPnqlIHdGATXUYS8DqbTg2z8dYOESjCtC8kBdBzU-fw",
+    "G:QD1rEFRtoR7gB6ggUD4a4Nu3wujZ43_YuBRg9ItsswgLTG8NUoyzdNoaEEpFrK0cqAM6LoZDsg0bgx283KUwpbVcmrPp30Rd0Zo"
+   ]
   }
  },
  "deleted": [
