@@ -2167,6 +2167,41 @@
     "G:9dvlrYtYPfxLRdZeJ4O3MbtcMPyoNysqJOZMHeAlWusnq5_iuV_CxvsvHPnqlIHdGATXUYS8DqbTg2z8dYOESjCtC8kBdBzU-fw",
     "G:QD1rEFRtoR7gB6ggUD4a4Nu3wujZ43_YuBRg9ItsswgLTG8NUoyzdNoaEEpFrK0cqAM6LoZDsg0bgx283KUwpbVcmrPp30Rd0Zo"
    ]
+  },
+  "rindsgulasch": {
+   "n": "Rindsgulasch",
+   "port": 4,
+   "tags": [],
+   "ing": [
+    "600 g Rindergulasch, ca. 3x3 cm grosse Stücke, gegebenenfalls selbst kleiner schneiden",
+    "400 ml Rinderfond, selbstgemacht oder aus dem Glas",
+    "300 g Schalotten, geschält und halbiert",
+    "200 ml trockener Rotwein, einen den Du gerne trinkst (alternativ roter 100% Traubendirektsaft)",
+    "40 g Tomatenmark",
+    "3 EL Butterschmalz, z. B. Buttaris; Alternativ Pflanzenöl",
+    "1 Knoblauchzehe, geschält, klein geschnitten",
+    "1–2 TL Zitronenabrieb (unbehandelt bzw. Bio), kannst Du auch weglassen",
+    "2 TL Paprikapulver, edelsüss",
+    "1/2 TL Majoran, getrocknet",
+    "1 Msp. Cayennepfeffer",
+    "1 Prise Salz"
+   ],
+   "steps": [
+    "Hinweis: Die Zutatenmenge reicht für einen Schmortopf/Bräter mit 3,7 Liter Fassungsvermögen. Für die doppelte Menge sollte der Bräter 6–7 Liter fassen.",
+    "Das Gulasch-Fleisch bitte ca. eine halbe Stunde vor der Zubereitung aus dem Kühlschrank nehmen, damit es Zimmertemperatur annehmen kann und nicht eiskalt gebraten wird. Wenn Du das Fleisch selbst schneidest, erst Scheiben quer zur Fleischfaser und daraus wiederum Würfel schneiden. Eine ideale Grösse ist ca. 3x3 cm (Walnussgrösse). Die 600 g Fleisch nur mässig salzen, wenn überhaupt nur mit 1 Prise Salz kurz vor dem Anbraten.",
+    "Jetzt schälst Du die 300 g Schalotten und halbierst sie, besonders grosse Exemplare kannst Du auch vierteln. 1 EL Butterschmalz in einem Bräter/Schmortopf erhitzen und darin die Schalotten goldgelb anbraten. Herausnehmen und zur Seite stellen.",
+    "Im Anschluss wieder 1 EL Butterschmalz im Bräter erhitzen und bei sehr hoher Temperatur das Fleisch portionsweise anbraten. Erst nach ca. 1 Minute das erste Mal wenden, damit nicht zu viel Hitze vom Boden entweicht, das Fleisch eine Kruste bekommt … (Text im Foto abgeschnitten)",
+    "4. Nun kommt das gesamte fleisch zurück in den topf, ebenfalls die schalotten sowie 40g Tomatenmark. Alles zusammen kurz rösten.",
+    "5. Mit 200ml Rotwein ablöschen und den Rotwein zu 2/3 verkochen lassen (um1/3 reduzieren).",
+    "6. Anschiessend: 1 knoblauchzehe (feine würfen), zitronenschale (vorher heiss abwaschen), paprika, majoran und Cayennepfeffer hinzufügen und kurz unterrühren.",
+    "7. Das Fleisch und die Schalotten nun mit 400ml Rinderfond ablöschen und mit Deckel für ca. 1.5 Std. bei kleiner Hitze garen.",
+    "7. Nach 1 Std. nachschauen, ob die Sauce noch zu flüssig erscheint, dann die letzten 30 Min. ohne Deckel weiter garen. Am Schluss nach Belieben abschmecken und gegebenenfalls eindicken."
+   ],
+   "cover": "img/u/rindsgulasch-mx5tq77r-1.jpg",
+   "pages": [
+    "G:LFn3sBu3RnXYze1X1taWVZStRa4DbV7QfWUSDPWiOaBBKFaEch0Gm_Aw5rkVN0vA25X27dKRTkPRSxebEYG0qNO9ydqsTbSk-hY",
+    "G:w4U6d4V3GDLXHqcPGRh9P7cly4l1aQdEzj1ZfliUWWPeF__Ni8N-nhS-Ipq7o1x2rL5_8IGD6uvWcTdLBbSSILY2rxJDtn3UCxY"
+   ]
   }
  },
  "deleted": [
