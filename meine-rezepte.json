@@ -2202,6 +2202,35 @@
     "G:LFn3sBu3RnXYze1X1taWVZStRa4DbV7QfWUSDPWiOaBBKFaEch0Gm_Aw5rkVN0vA25X27dKRTkPRSxebEYG0qNO9ydqsTbSk-hY",
     "G:w4U6d4V3GDLXHqcPGRh9P7cly4l1aQdEzj1ZfliUWWPeF__Ni8N-nhS-Ipq7o1x2rL5_8IGD6uvWcTdLBbSSILY2rxJDtn3UCxY"
    ]
+  },
+  "steinpilz-corden-bleu": {
+   "n": "Steinpilz-Corden-bleu",
+   "port": 4,
+   "tags": [],
+   "ing": [
+    "400 g Steinpilze",
+    "4 Kalbsschnitzel vom Stotzen à ca. 160 g, für Cordon bleu geschnitten",
+    "120 g Greyerzer",
+    "80 g Rotschmierkäse z. B. Munster",
+    "Salz",
+    "Pfeffer",
+    "3 Eier",
+    "100 g Mehl",
+    "200 g Panko oder Paniermehl",
+    "3 Knoblauchzehen",
+    "4 EL Bratbutter",
+    "4 Zweige Rosmarin"
+   ],
+   "steps": [
+    "Steinpilze putzen, rüsten und in Scheiben schneiden. Schnitzel einzeln zwischen Metzgerpapier oder in einem Tiefkühlbeutel flach klopfen. Schnitzel auf der Arbeitsfläche auslegen. Beide Käsesorten in dünne Scheiben schneiden. Käse und einige Pilzscheiben auf je eine Hälfte jedes Schnitzels verteilen. Restliche Pilzscheiben beiseitelegen. Schnitzel zusammenklappen. Ränder gut aneinanderdrücken. Mit Salz und Pfeffer würzen.",
+    "Eier in einem Teller verquirlen. Mehl und Panko oder Paniermehl separat in Tellern bereitstellen. Schnitzel zuerst im Mehl wenden. Überflüssiges Mehl abklopfen. Schnitzel durchs Ei ziehen und im Panko oder Paniermehl wenden. Panade gut andrücken. Knoblauch in Scheiben schneiden.",
+    "Bratbutter in einer weiten Bratpfanne erhitzen. Cordons bleus langsam 8-10 Minuten braten, gelegentlich wenden. Sobald die Panade goldbraun ist und ein bisschen Füllung herausquillt, Cordons bleus aus der Pfanne heben. Auf Haushaltspapier abtropfen lassen. Restliche Pilze, Knoblauch und Rosmarin in die Pfanne geben, ca. 3 Minuten braten und mit Cordons bleus servieren. Dazu passen Nudeln."
+   ],
+   "cover": "img/u/steinpilz-corden-bleu-mx5ts1gr-1.jpg",
+   "pages": [
+    "G:ryfe089LO2bGiknyYsoR9_Tu1sT8ewujGMO6xDLERQrY1h99vDYPU7brBei2r3GQRjcrqUfxPFByTnfyjA0ibNc",
+    "G:6NqjuDqYeOuILXaESZSErOhToNs0cjeQkSFOiRNu73f-7k20Kg9Wz1y9RnsZUk1QPBL_oUqxSRWqPgguagOyeWE"
+   ]
   }
  },
  "deleted": [
