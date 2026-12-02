@@ -201,8 +201,8 @@
    "color": "#d98e04",
    "parent": null,
    "show": true,
-   "img": "img/f/cmwjf6buvj4j-mwq65jlz.jpg",
-   "photo": "apfelblumenkuchlein"
+   "photo": "apfelblumenkuchlein",
+   "img": "img/f/cmwjf6buvj4j-mwq65jlz.jpg"
   },
   {
    "id": "Kuchen",
@@ -292,7 +292,7 @@
    "name": "Snacks",
    "icon": "🥨",
    "color": "#3f8f8a",
-   "parent": "cmwjf6buvj4j",
+   "parent": "cmwjel1i8u3t",
    "show": true
   },
   {
