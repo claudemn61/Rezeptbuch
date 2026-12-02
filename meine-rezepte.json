@@ -2100,6 +2100,41 @@
     "G:rle3wM0tai8H79VpwaO2PNtNMEMw8PMY-8GHlq7KIZiHghw4g_VsaFThif5g8JjGau2MMFlMXlYWZvpo4lFzYg",
     "G:yEtr5Y0TuAaVhUKNpDIwnTizbWQXfi8CNwpwuno1S6PUowHAOoVPUDZCkMXZDi9fRXuBudmW1e8JKGOJ95sx"
    ]
+  },
+  "avocado-fries-mit-quark-aioli": {
+   "n": "Avocado-Fries mit Quark-Aioli",
+   "port": 4,
+   "tags": [
+    "Snacks",
+    "Gemüse"
+   ],
+   "ing": [
+    "Avocado-Fries:",
+    "4 Avocados, geschält, in ca. 2 cm dicken Spalten",
+    "Salz, Pfeffer",
+    "4 EL Mehl",
+    "2 Eier, verquirlt",
+    "100 g Paniermehl",
+    "1,5 dl Sonnenblumenöl",
+    "Aïoli:",
+    "150 g Magerquark",
+    "80 g Mayonnaise",
+    "1 Zitrone, heiss abgespült, wenig abgeriebene Schale und 1/2 EL Saft",
+    "1-2 Knoblauchzehen, gepresst",
+    "Salz, Pfeffer",
+    "1 Zitrone, Saft zum Darüberträufeln"
+   ],
+   "steps": [
+    "Zubereiten ca. 30 Minuten.",
+    "Ofen auf 80 °C (Ober-/Unterhitze) vorheizen. Avocados würzen, erst in Mehl, dann im Ei und schliesslich in Paniermehl wenden. Bratpfanne mit so viel Öl erhitzen, dass der Pfannenboden ganz mit Öl bedeckt ist. Avocados portionenweise beifügen, beidseitig je 2-3 Minuten braten, im Ofen warm stellen.",
+    "Quark, Mayonnaise, Zitronenschale und -saft sowie Knoblauch glatt rühren, würzen. Avocado-Fries mit Aïoli und Zitronensaft servieren.",
+    "Tipps: Mit einem Tomaten-Zwiebel-Salat servieren. Aïoli ist eine mediterrane Knoblauchsauce und passt auch als Dip zu Grillgemüse oder -fleisch sowie zu Gschwellti."
+   ],
+   "cover": "img/u/avocado-fries-mit-quark-aioli-mx5t8g9z-1.jpg",
+   "pages": [
+    "G:VZfJOikOejkQE-H22RbeYRDLQXnL2wNI3k4_5ntcfayRjRNt83U8owvbfHEhm1YnLewmov6JqcqwSyBcoEpGLGJ5b4BCiDiivA",
+    "G:xri_FeXdkO-FiWlCPUXWhH_fHtOuOtZK84u0dUusYrlBIZFb2uWt8a-sL-i6JPKRJ38cdi6Ee3hUDO8C0Pwe20GbpRx2hVkqLnk"
+   ]
   }
  },
  "deleted": [
