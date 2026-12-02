@@ -2155,6 +2155,55 @@ function archInfo() {
   el.classList.remove('okstate');
   const n = archTodo('web').length; el.textContent = n ? 'Rezepte mit Web-Bildern, die noch nicht gesichert sind: ' + n : '✓ Alle Web-Bilder sind gesichert.'; el.classList.toggle('okstate', !n);
 }
+/* Kleine Titelfotos (gesicherte Kopien mit unter 700 px) durch grössere Fassungen von der Rezeptseite ersetzen */
+const imgSide = url => new Promise(res => { const i = new Image(); i.onload = () => res(Math.max(i.naturalWidth, i.naturalHeight)); i.onerror = () => res(0); i.src = url; });
+async function bigImage(url) {
+  const w = lsGet('rb_worker'); if (!w) return null;
+  try {
+    const r = await fetch(w + (w.includes('?') ? '&' : '?') + 'img=1&url=' + encodeURIComponent(url)); if (!r.ok) return null;
+    const b = await r.blob(); if (!/^image\//.test(b.type)) return null;
+    const bm = await createImageBitmap(b), side = Math.max(bm.width, bm.height); bm.close && bm.close();
+    return { side, data: await shrink(b, 1600, 0.82) };
+  } catch { return null; }
+}
+async function upgradeRun() {
+  if (arch) return;
+  const msg = (t, ok) => { const el = $('#archmsg'); if (el) { el.textContent = t; el.classList.toggle('okstate', !!ok); } };
+  if (!getToken()) { msg('GitHub-Token fehlt (oben eintragen)'); return; }
+  if (!lsGet('rb_worker')) { msg('Kein Link-Dienst hinterlegt (Import-Einstellungen).'); return; }
+  arch = { stop: false }; const stopB = $('#arch-stop'); if (stopB) stopB.hidden = false;
+  const patches = {}; let ok = 0, n = 0, small = 0; const failed = [];
+  const flush = async () => {
+    const ps = { ...patches }; Object.keys(patches).forEach(k => delete patches[k]); if (!Object.keys(ps).length) return;
+    await modifyDoc(d => {
+      const ids = new Set(d.recipes.map(x => x.id)), ov = { ...d.overrides };
+      Object.entries(ps).forEach(([id, c]) => { if (!ids.has(id)) ov[id] = { ...(ov[id] || {}), cover: c }; });
+      return { ...d, recipes: d.recipes.map(x => ps[x.id] && ids.has(x.id) ? { ...x, cover: ps[x.id] } : x), overrides: ov };
+    }, 'App: grössere Titelfotos');
+  };
+  try {
+    const cand = R.filter(r => /^img\//.test(r.cover || '') && /^https?:/.test(r.src || ''));
+    for (const r of cand) {
+      if (arch.stop) break;
+      msg('Prüfe ' + (++n) + ' / ' + cand.length + ': ' + r.n + (small ? ' · ' + small + ' klein, ' + ok + ' ersetzt' : ''));
+      const cur = await imgSide(r.cover); if (!cur || cur >= 700) continue;
+      small++;
+      try {
+        const urls = []; imageUrlsFromHtml(await fetchPage(r.src), r.src).forEach(u => { [u.replace(/crop-\d+x\d+/, 'crop-960x540'), u].forEach(x => { if (!urls.includes(x)) urls.push(x); }); });
+        let best = null; for (const u of urls) { const b = await bigImage(u); if (b && (!best || b.side > best.side)) best = b; }
+        if (!best || best.side < cur * 1.25) { failed.push(r.n); continue; }
+        const path = 'img/u/' + r.id + '-' + Date.now().toString(36) + '-b0.jpg';
+        const x = await putFile(path, best.data.split(',')[1], 'App: grösseres Foto', undefined, true);
+        if (!x.ok) throw new Error('PUT ' + x.status);
+        patches[r.id] = path; ok++; if (Object.keys(patches).length >= 8) await flush();
+      } catch { failed.push(r.n); }
+    }
+    await flush();
+    const f = failed.length ? ' · keine grössere Fassung (' + failed.length + '): ' + failed.slice(0, 8).join(', ') + (failed.length > 8 ? ' …' : '') : '';
+    msg((arch.stop ? 'Abgebrochen. ' : '✓ Fertig. ') + small + ' kleine Fotos gefunden, ' + ok + ' ersetzt' + f, !arch.stop);
+  } catch (e) { try { await flush(); } catch {} msg('⚠ ' + e.message + ' (' + ok + ' ersetzt)'); }
+  finally { arch = null; if (stopB) stopB.hidden = true; refresh(); }
+}
 async function archiveRun(kind) {
   if (arch) return;
   const msg = (t, ok) => { const el = $('#archmsg'); if (el) { el.textContent = t; el.classList.toggle('okstate', !!ok); } };
@@ -2210,7 +2259,7 @@ async function archiveRun(kind) {
   } finally { arch = null; if (stopB) stopB.hidden = true; }
 }
 
-updTok(); updImp(); applySize(); archInfo(); $('#arch-web').addEventListener('click', () => archiveRun('web')); $('#arch-stop').addEventListener('click', () => { if (arch) arch.stop = true; }); $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#toksave').click(); }); $('#vertag').textContent = 'v' + APP_VERSION; $('#ver').textContent = 'Version ' + APP_VERSION + ' · ' + R.length + ' Rezepte'; setSync(getToken() ? '' : 'Nur lesen (kein Token eingetragen)', '');
+updTok(); updImp(); applySize(); archInfo(); $('#arch-web').addEventListener('click', () => archiveRun('web')); $('#arch-up').addEventListener('click', upgradeRun); $('#arch-stop').addEventListener('click', () => { if (arch) arch.stop = true; }); $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#toksave').click(); }); $('#vertag').textContent = 'v' + APP_VERSION; $('#ver').textContent = 'Version ' + APP_VERSION + ' · ' + R.length + ' Rezepte'; setSync(getToken() ? '' : 'Nur lesen (kein Token eingetragen)', '');
 
 /* ---------- Start ---------- */
 renderFilters();
