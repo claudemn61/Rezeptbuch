@@ -455,3 +455,7 @@ mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
 /* 📚, ★ und Liste/Symbole: gleiche Höhe, gleiche Linie */
 .crumbs .libbtn,.crumbs .vbtn{box-sizing:border-box;height:32px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px!important;line-height:1;font-size:15px!important;vertical-align:middle}
 .crumbs .favf{font-size:18px!important}
+
+#cd-site{text-decoration:none;justify-content:center;text-align:center;color:inherit}
+.sheet label:has(#cd-q){display:block}
+#cd-q{display:block;width:100%;box-sizing:border-box;margin-top:4px}

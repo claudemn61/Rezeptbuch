@@ -1226,13 +1226,15 @@ async function cdFavs(say) {
   } finally { persist(); }
   return { ok, skip, bad };
 }
-function openCocktails() {
+function openCocktails(fromSite) {
   const o = document.createElement('div'); o.className = 'sheet-bg';
   o.innerHTML = `<div class="sheet imp full" role="dialog" aria-label="Cocktails von cocktaildreams.de"><h3>🍸 cocktaildreams.de</h3>
-    <label>Cocktail suchen<input id="cd-q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. Mojito, oder Link einfügen"></label>
+    <div id="cd-clip" class="note" hidden></div>
+    <p class="note tiny" id="cd-how">cocktaildreams.de wurde geöffnet. Rezept dort aufrufen, dann den Link teilen/kopieren und hierher zurückkehren – er wird erkannt und lässt sich mit einem Tipp importieren.</p>
+    <div class="acts"><a class="chip big" href="${CD_BASE}/" target="_blank" rel="noopener" id="cd-site">🌐 cocktaildreams.de öffnen</a><button type="button" class="chip" id="cd-paste">📋 Link einfügen</button></div>
+    <label>Oder hier suchen<input id="cd-q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. Mojito, oder Link einfügen"></label>
     <p class="note tiny" id="cd-st">Verzeichnis wird geladen …</p>
     <div class="cdres" id="cd-res"></div>
-    <p class="note tiny"><a href="${CD_BASE}/cocktails/alle-cocktails/" target="_blank" rel="noopener">cocktaildreams.de öffnen ↗</a></p>
     <div class="acts"><button type="button" class="chip" id="cd-fav">⭐ Meine 32 Favoriten holen</button><button type="button" class="chip" id="cd-close">Schliessen</button></div></div>`;
   document.body.appendChild(o);
   const st = $('#cd-st', o), res = $('#cd-res', o), q = $('#cd-q', o);
@@ -1265,7 +1267,19 @@ function openCocktails() {
       busyOn = false; refresh();
     }
   });
-  q.focus();
+  const clip = $('#cd-clip', o);
+  const offer = url => { clip.hidden = false; clip.innerHTML = `Rezept-Link erkannt:<br><button type="button" class="chip on" data-cdurl="${esc(url)}">${esc(decodeURIComponent((url.match(/cocktailrezept\.([^.]+)/) || [, 'Cocktail'])[1]).replace(/-/g, ' '))} importieren</button>`; };
+  const tryClip = async manual => {
+    try {
+      const t = await navigator.clipboard.readText(), u = linkFromText(t || '');
+      if (u && /cocktaildreams\.de.*cocktailrezept/i.test(u)) offer(u);
+      else if (manual) st.textContent = '⚠ In der Zwischenablage ist kein cocktaildreams-Rezeptlink.';
+    } catch { if (manual) st.textContent = '⚠ Zwischenablage nicht lesbar – Link ins Suchfeld einfügen.'; }
+  };
+  const vis = () => { if (!document.body.contains(o)) { document.removeEventListener('visibilitychange', vis); return; } if (document.visibilityState === 'visible') tryClip(false); };
+  document.addEventListener('visibilitychange', vis);
+  $('#cd-paste', o).addEventListener('click', () => tryClip(true));
+  if (!fromSite) $('#cd-how', o).textContent = 'Auf cocktaildreams.de das Rezept öffnen, Link kopieren und hierher zurückkehren – er wird erkannt.';
 }
 
 /* ---------- Startbildschirm & Ordnerseiten ---------- */
@@ -1980,7 +1994,7 @@ view.addEventListener('click', e => {
   if (tile && tile.classList.contains('add')) return;
   if (tile) { state.filter = tile.dataset.folder; state.browse = true; renderFilters(); refresh(); window.scrollTo(0, 0); return; }
   if (e.target.closest('#libhome')) { openLib('_all'); return; }
-  if (e.target.closest('#cd-open')) { openCocktails(); return; }
+  if (e.target.closest('#cd-open')) { try { window.open(CD_BASE + '/', '_blank', 'noopener'); } catch {} openCocktails(true); return; }
   if (e.target.closest('#random')) { openRandom(); return; }
   const back = e.target.closest('#back');
   if (back) { history.length > 1 ? history.back() : (location.hash = ''); return; }
