@@ -948,6 +948,33 @@
    "cover": "img/u/spitzbuben-1.jpg",
    "pages": [],
    "added": "2026-12-04"
+  },
+  {
+   "id": "basler-brunsli",
+   "n": "Basler Brunsli",
+   "folder": "cmx8o5orhhe7",
+   "src": "https://www.bettybossi.ch/de/rezepte/rezept/basler-brunsli-10002960/",
+   "tags": [],
+   "port": 8,
+   "ing": [
+    "200 g Zucker",
+    "250 g gemahlene Mandeln",
+    "2 EL Mehl",
+    "1 Msp. Zimt",
+    "2 frische Eiweisse",
+    "1 Prise Salz",
+    "100 g dunkle Schokolade (85 % Kakao)",
+    "Wasser , siedend"
+   ],
+   "steps": [
+    "Zucker, Mandeln, Mehl und Zimt in einer Schüssel mischen. Eiweisse mit dem Salz steif schlagen, darunterziehen.",
+    "Schokolade in eine Schüssel geben, mit dem Wasser übergiessen, ca. 3 Min. stehen lassen. Wasser sorgfältig bis auf ca. 1 Esslöffel abgiessen, Schokolade glatt rühren, unter die Masse mischen.",
+    "Teig portionenweise zwischen einem aufgeschnittenen Plastikbeutel oder auf wenig Zucker ca. 1 cm dick auswallen, mit einem Spachtel von der Arbeitsfläche lösen. Verschiedene Formen ausstechen, dabei das Förmchen immer wieder im Zucker tauchen, auf zwei Backpapiere verteilen. Bei Raumtemperatur ca. 6 Std. oder über Nacht trocknen.",
+    "Ofen auf 240 Grad vorheizen. Backen: je ca. 4 Min. in der Mitte des Ofens. Herausnehmen, etwas abkühlen, Brunsli auf einem Gitter auskühlen."
+   ],
+   "cover": "img/u/basler-brunsli-1.jpg",
+   "pages": [],
+   "added": "2026-12-04"
   }
  ],
  "overrides": {
