@@ -403,6 +403,14 @@
    "parent": null,
    "show": true,
    "img": "img/f/cocktails-collage.jpg"
+  },
+  {
+   "id": "cmx8o5orhhe7",
+   "name": "Weihnachtsguetzli",
+   "icon": "📁",
+   "color": "#7a4b3a",
+   "parent": "cmwjf6buvj4j",
+   "show": true
   }
  ],
  "docs": {
