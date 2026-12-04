@@ -982,7 +982,7 @@ function openEditSheet(r) {
         <button type="button" class="chip ib2" data-crop="${i}" aria-label="Ausschnitt" title="Ausschnitt">✂</button>
         <button type="button" class="chip ib2" data-del="${i}" aria-label="Bild entfernen" title="Bild entfernen">−</button>
         <button type="button" class="chip ib2" data-ocr="${i}" aria-label="Text aus diesem Foto lesen" title="Text aus diesem Foto lesen">🔤</button>
-        <button type="button" class="chip ib2" id="${i === 0 ? 'p-photo' : 'p-photo' + i}" data-pphoto="${i}" aria-label="Dieses Bild als Ordnerfoto verwenden" title="Dieses Bild als Ordnerfoto verwenden">📁</button>
+        <button type="button" class="chip ib2" id="${i === 0 ? 'p-photo' : 'p-photo' + i}" data-pphoto="${i}" aria-label="Dieses Bild als Ordnerfoto verwenden" title="Dieses Bild als Ordnerfoto verwenden">📌</button>
         <button type="button" class="chip ib2" data-padd="1" aria-label="Bilder hinzufügen" title="Bilder hinzufügen">＋</button></div>`).join('') || '<div class="pic"><span class="note tiny" style="flex:1">Keine Bilder.</span><button type="button" class="chip ib2" data-padd="1" aria-label="Bilder hinzufügen" title="Bilder hinzufügen">＋</button></div>'}</div>
       <input id="p-file" type="file" accept="image/*,.heic,.heif,image/heic,image/heif" multiple hidden></div>
       <label>Name<input id="e-n" type="text" value="${esc(r.n)}"></label>
