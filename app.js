@@ -207,7 +207,7 @@ function devPhotos(c) {
 }
 function normalize(c) {
   c = c || {};
-  const out = { v: 1, size: devSize(c), rsize: devRsize(), photos: devPhotos(c), fav: (Array.isArray(c.fav) ? c.fav : []).filter(x => byId[x]), assign: {}, folders: [], layouts: {}, docs: {} };
+  const out = { v: 1, size: devSize(c), rsize: devRsize(), photos: devPhotos(c), fav: (Array.isArray(c.fav) ? c.fav : []).filter(x => typeof x === 'string'), /* nicht nach byId filtern: eigene Rezepte sind beim Start evtl. noch nicht geladen, sonst gingen Favoriten verloren */ assign: {}, folders: [], layouts: {}, docs: {} };
   Object.entries(store.get('rb_layouts', {}) || {}).forEach(([k, v]) => { if (v && typeof v.id === 'string' && v.n > 0) out.layouts[k] = { n: v.n | 0, id: v.id }; });
   const seen = new Set();
   (c.folders || []).forEach(f => {
@@ -219,7 +219,7 @@ function normalize(c) {
   out.folders.forEach(f => { if (f.parent && (!ids.has(f.parent) || f.parent === f.id)) f.parent = null; });
   out.folders.forEach(f => { let p = f, n = 0; while (p && p.parent && n++ < 60) p = out.folders.find(x => x.id === p.parent); if (n >= 60) f.parent = null; });
   Object.entries(c.docs || {}).forEach(([fid, l]) => { const a = (Array.isArray(l) ? l : []).filter(d => d && typeof d.n === 'string' && (/^doc\/[^\s]+\.pdf$/i.test(d.p || '') || (typeof d.id === 'string' && d.id))).map(d => d.p ? { n: d.n, p: d.p } : { id: d.id, n: d.n, t: String(d.t || '').slice(0, 30000), ...(/^doc\/[^\s]+\.jpg$/i.test(d.im || '') ? { im: d.im } : {}) }); if ((ids.has(fid) || fid === '_all') && a.length) out.docs[fid] = a; });
-  Object.entries(c.assign || {}).forEach(([rid, fid]) => { const l = [].concat(fid).filter(x => ids.has(x)); if (byId[rid] && l.length) out.assign[rid] = [...new Set(l)]; });
+  Object.entries(c.assign || {}).forEach(([rid, fid]) => { const l = [].concat(fid).filter(x => ids.has(x)); if (l.length) out.assign[rid] = [...new Set(l)]; });
   return out;
 }
 let cfg = normalize(store.get('rb_pending', null) || store.get('rb_cfgcache', null));
