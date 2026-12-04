@@ -1,72 +1,11 @@
 {
  "v": 1,
- "fav": [
-  "amaretto-sour",
-  "aperol-spritz",
-  "caipirinja-original-brasil",
-  "feuerzangen-bowle",
-  "frozen-daiquiri",
-  "gluhwein",
-  "hugo",
-  "margarita",
-  "mojito",
-  "porto-tonic",
-  "tequila-sunrise",
-  "whiskey-sour"
- ],
+ "fav": [],
  "assign": {
   "gefulltes-thai-omelette": [
    "Asiatisch",
    "Dips",
    "Eierspeisen"
-  ],
-  "pierogi": [
-   "Teigwaren"
-  ],
-  "knuspriges-sauerteig-knackebrot-aus-dinkelmehl": [
-   "Sauerteig"
-  ],
-  "schuttelbrot": [
-   "Sauerteig"
-  ],
-  "same-day-sauerteigbrotchen": [
-   "Sauerteig"
-  ],
-  "same-day-kurbiskernbrotchen": [
-   "Sauerteig"
-  ],
-  "tequila-sour": [
-   "cocktails"
-  ],
-  "tequila-sunrise": [
-   "cocktails"
-  ],
-  "the-one-and-only": [
-   "cocktails"
-  ],
-  "whiskey-sour": [
-   "cocktails"
-  ],
-  "aperol-spritz": [
-   "cocktails"
-  ],
-  "hugo": [
-   "cocktails"
-  ],
-  "paloma": [
-   "cocktails"
-  ],
-  "porto-tonic": [
-   "cocktails"
-  ],
-  "whiskey-gingerale": [
-   "cocktails"
-  ],
-  "passion-fruit-frozen-daiquiri": [
-   "cocktails"
-  ],
-  "caipirinja-original-brasil": [
-   "cocktails"
   ],
   "moscow-mule": [
    "cocktails"
@@ -96,21 +35,6 @@
    "cmx8o5orhhe7"
   ],
   "linzertortchen": [
-   "cmx8o5orhhe7"
-  ],
-  "spitzbuben": [
-   "cmx8o5orhhe7"
-  ],
-  "kokosmakronen": [
-   "cmx8o5orhhe7"
-  ],
-  "totenbeinli": [
-   "cmx8o5orhhe7"
-  ],
-  "zimtsterne": [
-   "cmx8o5orhhe7"
-  ],
-  "mailanderli": [
    "cmx8o5orhhe7"
   ]
  },
