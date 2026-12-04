@@ -1001,6 +1001,40 @@
    "pages": [],
    "added": "2026-12-04",
    "port": 1
+  },
+  {
+   "id": "totenbeinli",
+   "n": "Totenbeinli",
+   "folder": "cmx8o5orhhe7",
+   "src": "https://www.stilpalast.ch/savoir-vivre/genuss/totenbeinli-5033",
+   "tags": [],
+   "port": 1,
+   "ing": [
+    "75 g Butter, zimmerwarm",
+    "200 g Zucker",
+    "2 Eier",
+    "½ Zitronenschale BIO, abgerieben",
+    "1 TL Zimt",
+    "1 Messerspitze Nelkenpulver",
+    "1 Prise Salz",
+    "50 g Haselnüsse, gemahlen",
+    "200 g Haselnüsse, ganz",
+    "250 g Mehl",
+    "Etwas Eiweiss zum Bestreichen"
+   ],
+   "steps": [
+    "Die Butter in eine Schüssel geben und mit dem Handmixer oder der Küchenmaschine geschmeidig rühren. Zucker, Eier und die geriebene Zitronenschale dazugeben und die Masse schaumig rühren.",
+    "Danach Zimt, Nelkenpulver, Salz und die gemahlenen Haselnüsse mit der Masse vermischen.",
+    "Die ganzen Haselnüsse in der Pfanne leicht rösten und danach zwischen den Händen reiben um die Häutchen zu entfernen. Die Nüsse nun ebenfalls unter die Masse rühren.",
+    "Anschliessend das Mehl beigeben und alles zu einem festen Teig kneten. Diesen mindestens eine Stunde mit einer Folie abgedeckt im Kühlschrank ruhen lassen.",
+    "Backofen auf 200°C Ober- und Unterhitze vorheizen.",
+    "Den Teig auf der mit Mehl bestreuten Arbeitsfläche ca. 1 cm dick auswallen. Fingergrosse Stängel schneiden und diese auf ein mit Backpapier ausgelegtes Blech legen.",
+    "Mit Eiweiss bepinseln und 15 bis 18 Minuten in der Ofenmitte backen. Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
+    "In einer gut verschliessbaren Keksdose an einem kühlen Ort aufbewahren. Bis zu 4 Wochen haltbar."
+   ],
+   "cover": "img/u/totenbeinli-1.jpg",
+   "pages": [],
+   "added": "2026-12-04"
   }
  ],
  "overrides": {
