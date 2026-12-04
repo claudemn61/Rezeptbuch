@@ -1098,6 +1098,51 @@
    "pages": [],
    "added": "2026-12-04",
    "port": 1
+  },
+  {
+   "id": "schoko-makronli",
+   "n": "Schoko-Makrönli",
+   "folder": "cmx8o5orhhe7",
+   "src": "",
+   "tags": [],
+   "ing": [
+    "Grundrezept",
+    "3 Eiweiss",
+    "75 g Zucker",
+    "75 g Zucker",
+    "250–300 g Mandeln, gemahlen",
+    "Füllung",
+    "100 g Butter",
+    "1 Eigelb",
+    "½–1 Päckli Vanillezucker",
+    "70–100 g dunkle Schokolade, z. B. Crèmant, geschmolzen"
+   ],
+   "steps": [
+    "Grundrezept",
+    "3 Eiweiss in eine Schüssel geben, sehr steif schlagen.",
+    "75 g Zucker beigeben, darunterschlagen bis die Masse glänzt.",
+    "75 g Zucker beigeben, mit dem Gummischaber sorgfältig darunterziehen.",
+    "250–300 g Nüsse, gemahlen, beigeben, mischen.",
+    "Formen: Mit 2 Teelöffeln Häufchen oder «Schiffli» formen, auf ein mit Backpapier belegtes Blech setzen, über Nacht trocknen lassen.",
+    "Backen: Etwa 5 Minuten bei sehr guter Hitze (250 Grad) im oberen Drittel des vorgeheizten Ofens.",
+    "Varianten",
+    "– für Makrönli eignen sich Mandeln (auch geschälte), Hasel- und Baumnüsse",
+    "– abgeriebene Zitronen- oder Orangenschale beigeben",
+    "– Makrönli mit Nüssen oder kandierten Früchten garnieren",
+    "– 80 g geschmolzene, ausgekühlte Schokolade beigeben",
+    "– nur 200 g Nüsse beigeben, Makrönli mit dem Spritzsack formen",
+    "– Mandeln fein hacken, 1 Esslöffel Schokoladepulver beigeben",
+    "– für Kokosmakrönli nur ca. 200 g Kokosraspel verwenden",
+    "Gefüllte Makrönli",
+    "Mandelmakrönli zubereiten, rund und flach formen. Füllung zwischen 2 ausgekühlte Makrönli geben.",
+    "Füllung",
+    "100 g Butter geschmeidig rühren.",
+    "1 Eigelb und ½–1 Päckli Vanillezucker beigeben, mischen.",
+    "70–100 g dunkle Schokolade, z. B. Crèmant, geschmolzen, darunterziehen, auskühlen lassen."
+   ],
+   "cover": "img/u/schoko-makronli-1.jpg",
+   "pages": [],
+   "added": "2026-12-04"
   }
  ],
  "overrides": {
