@@ -885,6 +885,35 @@
    "cover": "img/u/caipirinja-original-brasil-mx4e9bka-1.jpg",
    "pages": [],
    "added": "2026-12-01"
+  },
+  {
+   "id": "vanillekipferl",
+   "n": "Vanillekipferl",
+   "folder": "cmx8o5orhhe7",
+   "src": "https://www.bettybossi.ch/de/rezepte/rezept/vanillekipferl-10004298/",
+   "tags": [],
+   "port": 8,
+   "ing": [
+    "250 g Mehl",
+    "100 g gemahlene geschälte Mandeln",
+    "80 g Puderzucker",
+    "1 Päckli Vanillezucker (Mc Cormick)",
+    "1 Prise Salz",
+    "200 g Butter , kalt",
+    "1 frisches Ei",
+    "6 EL Puderzucker",
+    "1 Päckli Vanillezucker (Mc Cormick)"
+   ],
+   "steps": [
+    "Mehl, Mandeln, Puderzucker, Vanillezucker und Salz in einer Schüssel mischen",
+    "Butter in Stücke schneiden, beigeben, von Hand zu einer krümeligen Masse verreiben. Ei verklopfen, beigeben, zu einem Teig zusammenfügen, flach drücken, zugedeckt ca. 2 Std. kühl stellen.",
+    "Ofen auf 160 Grad vorheizen. Teig portionenweise zu fingerdicken Rollen formen, in ca. 2 cm lange Stücke schneiden, zu bleistiftdicken Röllchen drehen, zu Kipferl formen. Auf ein mit Backpapier belegtes Blech legen, ca. 15 Min. kühl stellen.",
+    "Backen: ca. 15 Min. in der Mitte des Ofens. Herausnehmen, etwas abkühlen.",
+    "Puderzucker und Vanillezucker mischen, lauwarme Vanillekipferl damit bestäuben, sorgfältig vom Backpapier lösen, auf einem Gitter auskühlen."
+   ],
+   "cover": "img/u/vanillekipferl-1.jpg",
+   "pages": [],
+   "added": "2026-12-04"
   }
  ],
  "overrides": {
