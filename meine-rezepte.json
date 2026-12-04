@@ -917,6 +917,37 @@
    "cover": "img/u/vanillekipferl-1.jpg",
    "pages": [],
    "added": "2026-12-04"
+  },
+  {
+   "id": "spitzbuben",
+   "n": "Spitzbuben",
+   "folder": "cmx8o5orhhe7",
+   "src": "https://www.bettybossi.ch/de/rezepte/rezept/spitzbuben-10000101/",
+   "tags": [],
+   "port": 8,
+   "ing": [
+    "250 g Butter , weich",
+    "125 g Puderzucker oder Zucker",
+    "2 TL Vanillezucker",
+    "1 Prise Salz",
+    "1 frisches Eiweiss",
+    "350 g Mehl",
+    "ca. 200 g Gelee ( Johannisbeeren /Quitten) oder Konfitüre (Aprikosen)",
+    "wenig Puderzucker"
+   ],
+   "steps": [
+    "Butter in einer Schüssel verrühren. Puderzucker, Vanillezucker und Salz beigeben, rühren, bis die Masse heller ist.",
+    "Eiweiss verklopfen, darunterrühren. Mehl beigeben, zu einem Teig zusammenfügen, etwas flach drücken, zugedeckt mind. 2 Std. kühl stellen.",
+    "Ofen auf 200 Grad vorheizen. Teig portionenweise zwischen einem aufgeschnittenen Plastikbeutel 2 mm dick auswallen. Rondellen von ca. 4 cm Ø (Mini-Spitzbuben ca. 2 cm Ø) ausstechen. Bei der Hälfte der Guetzli mit einem kleinen Förmchen die Mitte ausstechen. Guetzli auf mit Backpapier belegte Bleche legen, ca. 15 Min. kühl stellen.",
+    "Backen pro Blech: je ca. 6 Min. in der Mitte des Ofens. Herausnemen, Guetzli auf einem Gitter auskühlen.",
+    "Gelee in einer kleinen Pfanne warm werden lassen, glatt rühren, auf die flache Seite der Guetzlibödeli verteilen. Deckeli mit Puderzucker bestäuben, darauf setzen.",
+    "Ergibt ca. 50 Stück",
+    "Variante Kirschbuben: 75 g Butter weich rühren, 75 g Puderzucker, 2 EL Mandelpüree aus dem Glas und 1 EL Kirsch gut daruntermischen, kurz kühl stellen. Gebackene Guetzli damit füllen.",
+    "Haltbarkeit: in einer Dose gut verschlossen ca. 2 Wochen."
+   ],
+   "cover": "img/u/spitzbuben-1.jpg",
+   "pages": [],
+   "added": "2026-12-04"
   }
  ],
  "overrides": {
