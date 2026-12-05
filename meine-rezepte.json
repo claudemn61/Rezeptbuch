@@ -1198,8 +1198,10 @@
     "30 Min 150 °C.",
     "30 Min 0 °C."
    ],
-   "cover": "img/u/opa-s-bayrisches-sauerteigsbrot-1.jpg",
-   "pages": [],
+   "cover": "img/u/opa-s-bayrisches-sauerteigsbrot-mxa9bcps-1.jpg",
+   "pages": [
+    "img/u/opa-s-bayrisches-sauerteigsbrot-1.jpg"
+   ],
    "added": "2026-12-05",
    "port": 4
   }
