@@ -13,9 +13,10 @@ const nc = ch => {
   const d = ch.normalize('NFD')[0];
   return d.toLowerCase();
 };
-const norm = s => Array.from(String(s), c => c.length === 1 ? nc(c) : c.toLowerCase()).join('');
+const norm0 = s => Array.from(String(s), c => c.length === 1 ? nc(c) : c.toLowerCase()).join('');
+const norm = s => norm0(s).replace(/['’‘ʼ`´]/g, ''); /* Suche: Apostroph egal, «Oma's» findet «Omas» */
 
-const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = s => norm0(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
