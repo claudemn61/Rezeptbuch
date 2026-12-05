@@ -2608,6 +2608,25 @@
   },
   "knusper-schokoguetzli": {
    "port": 1
+  },
+  "omas-haferflocken-suppe": {
+   "n": "Oma’s Haferflocken-Suppe",
+   "port": 4,
+   "tags": [],
+   "ing": [
+    "Haferflocken Vollkorn",
+    "Butter",
+    "Gemüse-Bouillon oder Wasser gesalzen, wenig dosiert",
+    "Ei",
+    "Frische Kräuter"
+   ],
+   "steps": [
+    "Die Haferflocken in der Butter leicht anrösten und mit der Fleischsuppe (Gemüsebrühe) aufgießen.",
+    "Die Suppe 15 Minuten kochen lassen, vom Herd nehmen und mit einem Eigelb legieren.",
+    "Zuletzt die Kräuter an diese schnell zubereitete Suppe geben."
+   ],
+   "cover": "G:s65c-uzLu9JHaGtRnxN3iL6C762uCtk4nPT7KTIV5Ciu_1OR-lXOUyNpzIjtQbzHEDZ5VnTyGAvfDVHvwu3-_Q",
+   "pages": []
   }
  },
  "deleted": [
