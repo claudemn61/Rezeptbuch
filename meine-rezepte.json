@@ -1144,6 +1144,34 @@
    "pages": [],
    "added": "2026-12-04",
    "port": 1
+  },
+  {
+   "id": "oma-s-linzertortchen",
+   "n": "Oma's Linzertörtchen",
+   "folder": "cmx8o5orhhe7",
+   "src": "",
+   "tags": [],
+   "ing": [
+    "280 g Zucker",
+    "280 g Butter",
+    "400 g Mehl",
+    "4 Eigelb",
+    "Konfitüre oder Gelee"
+   ],
+   "steps": [
+    "Zucker und Butter schaumig rühren",
+    "Eigelb dazu geben",
+    "Mehl darüber sieben",
+    "Teig kneten, Kugel formen",
+    "Mit Holzkellenstiel kleine Vertiefungen machen",
+    "Konfitüre oder Gelee wärmen, in Löcher füllen",
+    "Ev. mit Eisweiss bestreichen",
+    "Backen",
+    "Bei 190° auf 2. Rille 10 - 12 Min. backen"
+   ],
+   "cover": "",
+   "pages": [],
+   "added": "2026-12-05"
   }
  ],
  "overrides": {
