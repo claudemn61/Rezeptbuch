@@ -1172,6 +1172,35 @@
    "cover": "",
    "pages": [],
    "added": "2026-12-05"
+  },
+  {
+   "id": "opa-s-bayrisches-sauerteigsbrot",
+   "n": "Opa's bayrisches Sauerteigsbrot",
+   "folder": "Brote",
+   "src": "",
+   "tags": [],
+   "ing": [
+    "700 g Roggenmehl",
+    "200 g Ruchmehl",
+    "500 g Sauerteig",
+    "1 EL Salz",
+    "1 TL Koriander",
+    "10 g Hefe",
+    "ca. 4 dl lauwarmes Wasser"
+   ],
+   "steps": [
+    "Vorheizen",
+    "10 Min 220 °C, Schale mit Wasser",
+    "Backen",
+    "10 Min 220 °C (Tür kurz öffnen)",
+    "30 Min 200 °C",
+    "30 Min 180 °C",
+    "30 Min 150 °C",
+    "30 Min 0 °C"
+   ],
+   "cover": "img/u/opa-s-bayrisches-sauerteigsbrot-1.jpg",
+   "pages": [],
+   "added": "2026-12-05"
   }
  ],
  "overrides": {
