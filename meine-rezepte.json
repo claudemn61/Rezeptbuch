@@ -1192,11 +1192,11 @@
     "Vorheizen",
     "10 Min 220 °C, Schale mit Wasser",
     "Backen",
-    "10 Min 220 °C (Tür kurz öffnen)",
-    "30 Min 200 °C",
-    "30 Min 180 °C",
-    "30 Min 150 °C",
-    "30 Min 0 °C"
+    "-10 Min 220 °C (Tür kurz öffnen)",
+    "-30 Min 200 °C",
+    "-30 Min 180 °C",
+    "-30 Min 150 °C",
+    "-30 Min 0 °C"
    ],
    "cover": "img/u/opa-s-bayrisches-sauerteigsbrot-1.jpg",
    "pages": [],
