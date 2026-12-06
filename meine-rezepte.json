@@ -1304,6 +1304,7 @@
   },
   "mediterrane-hausmischung": {
    "n": "Mediterrane Hausmischung",
+   "port": 4,
    "tags": [],
    "ing": [
     "Meersalz",
@@ -1323,7 +1324,7 @@
    "steps": [
     "Alle Zutaten in gleichem Volumen-Verhältnis zusammen mischen.",
     "z.B. kleiner Cocktail-Massbecher 2 ml.",
-    "Ergibt ca. 200-250 ml."
+    "Ergibt ca. 200-250 ml, genau ein Gewürzglas."
    ],
    "cover": "img/u/mediterrane-hausmischung-mwkxbhp0-1.jpg",
    "pages": [
