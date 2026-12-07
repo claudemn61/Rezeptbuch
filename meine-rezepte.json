@@ -2815,6 +2815,34 @@
     "G:feShG-1gGbqAR2mQQ5QBlyo2fraJJnJyM8HnwwWIdWUOelUdF11KU2DN8cFiWw4DLLSTf5q6TsggoXlytZWdvxX_SHxYF3YXsYxX",
     "G:uRHmHei-Ig5Ykd8KeX3eA34U8f9hEEaLgpTV4CdYdJLYq2cP4T4-_l72uGLUAGUVSZoqVtMv7_95uAJkl3aEs_K2CiGbHri6Xjg"
    ]
+  },
+  "pizzateig-claude": {
+   "n": "Pizzateig Claude",
+   "port": 4,
+   "tags": [],
+   "ing": [
+    "8 Kugeln",
+    "1kg Mehl",
+    "4TL Salz",
+    "1 Hefewürfel",
+    "1dl Wasser lauwarm",
+    "5dl Milch",
+    "1/2dl Olivenöl"
+   ],
+   "steps": [
+    "Mehl und Salz mischen, die Hefe in Wasser auflösen. Alle Zutaten zusammen fügen und wären 10 Minuten zu einem elastischen weichen Teig kneten.",
+    "In der Schüssel zugedeckt auf das Doppelte aufgehen lassen. Den Teig in acht Portionen teilen, diese zu Kugeln formen und nochmals etwas ruhen lassen.",
+    "Der Teig kann sehr gut tief gekühlt werden: Die Kugeln sofort nach dem Kneten einzel verpackt einfrieren. Den Teig nach dem auftauen aufgehen lassen.",
+    "Grosse Portionen zubereiten und restlichen Teig in Portionen tief gefrieren. Haltbarkeit circa drei Monate.",
+    "Auch vorgebackene Pizzas können tiefgekühlt werden. Die Pizza auf einem Blech rein Papier nur circa 7 Minuten backen, auf dem Rost ohne Papier auskühlen lassen. Gut verpackt tief kühlen. Bei Gebrauch den Stein vorheizen und die Pizza gefroren backen. Backzeit circa 8 Minuten.",
+    "Den Backofen rechtzeitig vorheizen.",
+    "Zutaten vorbereiten.",
+    "Reichlich Mehl auf das Holzeinschubbrett und auf die Unterseite des Teiges streuen. Den ausgewallten Teig auf das Einschubbrett legen und so rasch wie möglich garnieren.",
+    "Lassen Sie die garnierte Pizza nicht auf dem Brett legen, der Tag wird feucht und rutscht deshalb nicht gut vom Brett.",
+    "Backdauer: je nach Teigdicke und Temperatur. 250° bis 280°, Backzeit 12-14 Minuten."
+   ],
+   "cover": "G:_fSV2J8oDpk6-aJla0Csq9w0qAdahQEncSbIiH2-C9FbE5jOJ3xUB3IouZRGiIWPusCk5O2Sp9gg1EA_qyKqlq2YTCGDIZju1Hg",
+   "pages": []
   }
  },
  "deleted": [
