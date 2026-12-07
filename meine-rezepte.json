@@ -2818,10 +2818,10 @@
   },
   "pizzateig-claude": {
    "n": "Pizzateig Claude",
-   "port": 6,
+   "port": 8,
    "tags": [],
    "ing": [
-    "8 Kugeln",
+    "6 Kugeln",
     "1kg Mehl",
     "4TL Salz",
     "1 Hefewürfel",
