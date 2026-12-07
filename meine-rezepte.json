@@ -2818,7 +2818,7 @@
   },
   "pizzateig-claude": {
    "n": "Pizzateig Claude",
-   "port": 4,
+   "port": 8,
    "tags": [],
    "ing": [
     "8 Kugeln",
