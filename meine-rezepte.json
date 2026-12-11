@@ -1247,14 +1247,22 @@
     "250 g Chipollata",
     "250 g Speck",
     "3 kg Kartoffeln",
+    "1kg Frischback-Baguette",
+    "250g Butter",
+    "6 Zehen Knoblauch",
+    "Gewürz-Hausmischung",
     "Silberzwiebeln",
     "Cornichon",
     "Maischölbli"
    ],
-   "steps": [],
+   "steps": [
+    "Knoblauchbrot:",
+    "Butter, Knoblauch und Gewürzmischung vermischen, ordentlich auf die aufgeschnittenen Frischbackbrote verteilen, kurz im Ofen bei 200° aufbacken."
+   ],
    "cover": "",
    "pages": [],
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "port": 4
   }
  ],
  "overrides": {
