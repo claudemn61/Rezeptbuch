@@ -459,6 +459,14 @@
    "parent": "cmwjf6buvj4j",
    "show": true,
    "img": "img/f/cmx8o5orhhe7-mxj0azq5.jpg"
+  },
+  {
+   "id": "cmxkcfvgby0b",
+   "name": "Zum Ausprobieren",
+   "icon": "🌿",
+   "color": "#5f6b73",
+   "parent": null,
+   "show": true
   }
  ],
  "docs": {
