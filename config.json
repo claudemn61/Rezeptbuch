@@ -470,7 +470,8 @@
    "icon": "🌿",
    "color": "#5f6b73",
    "parent": null,
-   "show": true
+   "show": true,
+   "auto": "oldest"
   }
  ],
  "docs": {

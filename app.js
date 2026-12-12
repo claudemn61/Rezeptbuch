@@ -213,7 +213,7 @@ function normalize(c) {
   const seen = new Set();
   (c.folders || []).forEach(f => {
     if (!f || !f.id || seen.has(f.id)) return; seen.add(f.id);
-    out.folders.push({ id: String(f.id), name: String(f.name || f.id), icon: f.icon || ICONS[f.id] || '📁', color: f.color || defColor(f.id), parent: f.parent || null, show: f.show !== false, ...(byId[f.photo] ? { photo: f.photo, ...(typeof f.pimg === 'string' && f.pimg ? { pimg: f.pimg } : {}) } : {}), ...(/^img\/f\//.test(f.img || '') ? { img: f.img } : {}) });
+    out.folders.push({ id: String(f.id), name: String(f.name || f.id), icon: f.icon || ICONS[f.id] || '📁', color: f.color || defColor(f.id), parent: f.parent || null, show: f.show !== false, ...(byId[f.photo] ? { photo: f.photo, ...(typeof f.pimg === 'string' && f.pimg ? { pimg: f.pimg } : {}) } : {}), ...(/^img\/f\//.test(f.img || '') ? { img: f.img } : {}), ...(f.auto === 'oldest' ? { auto: 'oldest' } : {}) });
   });
   folders.forEach(b => { if (!seen.has(b)) out.folders.push(defFolder(b)); });
   const ids = new Set(out.folders.map(f => f.id));
@@ -1145,6 +1145,10 @@ function folderPhoto(id) {
   if (pr && pr.cover) { const pi = FB[id].pimg; return imgUrl(pi && [pr.cover, ...(pr.pages || [])].includes(pi) ? pi : pr.cover, 240); }
   const sub = subtree(id);
   const c = R.filter(r => r.cover && foldersOf(r).some(x => sub.has(x)));
+  if ((FB[id] || {}).auto === 'oldest' && c.length) { /* Foto des ältesten Rezepts; ohne Datum (aus organizEat) gilt als ältestes */
+    const old = c.reduce((m, r) => ((r.added || '') < (m.added || '') ? r : m));
+    return imgUrl(old.cover, 240);
+  }
   const best = c.find(r => r.ing && r.ing.length && r.steps && r.steps.length) || c[0];
   return best ? imgUrl(best.cover, 240) : '';
 }
