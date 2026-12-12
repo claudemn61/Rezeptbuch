@@ -1315,7 +1315,7 @@ const gridCount = parent => shownKids(parent).length + (parent ? 0 : 1);
 const activeLayout = parent => {
   const s = cfg.layouts[gridKey(parent)], n = gridCount(parent);
   if (s && s.n === n) return layoutsFor(n).find(l => l.id === s.id) || null; /* id «off» = bewusst ausgeschaltet */
-  return !parent && n === 10 ? layoutsFor(10)[0] : null; /* Standard für 10 Kacheln auf Home: letzte quer */
+  return null; /* kein Standardraster: alle Kacheln gleich breit (Raster nur auf Wunsch) */
 };
 function fitLayout() {
   const t = $('#tiles.lay'); if (!t) return;
