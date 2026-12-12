@@ -2914,6 +2914,43 @@
   },
   "pizzateig-teamevent": {
    "port": 6
+  },
+  "kalbsgeschnetzeltes-mit-lauch-dorrtomaten": {
+   "n": "Kalbsgeschnetzeltes mit Lauch/Dörrtomaten",
+   "port": 4,
+   "tags": [],
+   "ing": [
+    "500 g geschnetzeltes Kalbfleisch",
+    "Salz, schwarzer Pfeffer aus der Mühle",
+    "etwas edelsüsses Paprikapulver",
+    "2 Esslöffel Bratbutter",
+    "1 1/2 dl Portwein",
+    "1 1/2 dl Kalbsfond oder leichte Hühnerbouillon",
+    "250 g Lauch",
+    "8 in Öl eingelegte Dörrtomaten",
+    "1 Knoblauchzehe",
+    "1 Esslöffel Butter",
+    "2 dl Rahm",
+    "1 Spritzer Zitronensaft"
+   ],
+   "steps": [
+    "Kalbsgeschnetzeltes mit Lauch und Dörrtomaten (Schnell, originell). Für 4 Personen.",
+    "1. Den Backofen auf 70 Grad vorheizen und eine Platte mitwärmen.",
+    "2.-3. (auf dem Foto grösstenteils abgeschnitten): Butter schmelzen, die Hälfte des Fleisches beifügen und ohne Wenden auf der ersten Seite gut anbraten; Fleisch auf die vorgewärmte Platte in den Ofen geben.",
+    "Die zweite Portion Fleisch in der restlichen Butter auf die gleiche Weise braten. Das Geschnetzelte bei 70 Grad 20-30 Minuten nachgaren lassen.",
+    "4. Den Bratensatz mit Portwein und Kalbsfond oder Hühnerbouillon ablöschen und auf knapp 1 dl einkochen lassen.",
+    "5. Inzwischen Lauch rüsten und in dünne Ringe schneiden. Dörrtomaten auf Küchenpapier trockentupfen und in Streifen schneiden. Knoblauch schälen und fein hacken.",
+    "6. In einer zweiten Pfanne die Butter erhitzen. Knoblauch und Dörrtomaten darin andünsten. Lauch beifügen und alles 3-4 Minuten weiterdünsten. Mit Salz und Pfeffer würzen. Aus der Pfanne nehmen.",
+    "7. Den Rahm zur Saucenflüssigkeit geben und noch so lange einkochen lassen, bis die Sauce cremig bindet. Mit Salz, Pfeffer und wenig Zitronensaft abschmecken.",
+    "8. Unmittelbar vor dem Servieren Lauch und Dörrtomaten in die Sauce geben und nur noch gut heiss werden lassen. Die Sauce über das Geschnetzelte geben. Sofort servieren.",
+    "Für den Kleinhaushalt: 2 Personen: Zutaten halbieren. 1 Person: Zutaten vierteln (Rest am Fotorand abgeschnitten)."
+   ],
+   "cover": "img/u/kalbsgeschnetzeltes-mit-lauch-dorrtomaten-mxkcolx1-1.jpg",
+   "pages": [
+    "G:hFuacBW3JoGmYMmY083F9laSG8fSEWkFpbf9wZ6VHeAMX85lcj9sVn3KXouKmLyWPKiCQxUYA_50yfrnPG-PIdE",
+    "G:PSpy9zcAPyDoC2GXIisMl6TQYvS1dAXIm7D-jqTcGII-WZaaC5kiCqkAayG51eju5HwDB6H_hoMgUrkllHr66Q",
+    "G:1TzDr3Xsgysqo3-OBt4WmyA8dncmIuatZvCtTQ3J9o2_ubVGS1zuJ0h8yD8_ArrEr0_vEf78M-pIrO2BZPR_-Q"
+   ]
   }
  },
  "deleted": [
