@@ -3043,6 +3043,31 @@
     "G:PSpy9zcAPyDoC2GXIisMl6TQYvS1dAXIm7D-jqTcGII-WZaaC5kiCqkAayG51eju5HwDB6H_hoMgUrkllHr66Q",
     "G:1TzDr3Xsgysqo3-OBt4WmyA8dncmIuatZvCtTQ3J9o2_ubVGS1zuJ0h8yD8_ArrEr0_vEf78M-pIrO2BZPR_-Q"
    ]
+  },
+  "rindfleisch-tatar": {
+   "n": "Rindfleisch Tartar",
+   "port": 4,
+   "tags": [],
+   "ing": [
+    "300 g Rinderfilet(s)",
+    "2 Eigelb",
+    "1 EL Dijonsenf",
+    "1 EL Worcestersauce",
+    "1 Spritzer Tabasco",
+    "n. B. Salz und Pfeffer",
+    "1 m.-große Schalotte(n), fein gewürfelt",
+    "4 Cornichon(s), fein gehackt",
+    "1 EL Kapern (Nonpareilles)",
+    "1 EL Petersilie, fein gehackt",
+    "2 EL Olivenöl"
+   ],
+   "steps": [
+    "Das Fleisch mit einem scharfen Messer in sehr feine Würfel schneiden und bereitstellen.",
+    "In einer kalten Schüssel das Eigelb mit Senf, Worcestersauce, Tabasco, Salz und Pfeffer gut mischen. Schalotten, Cornichons, Kapern und gehackte Petersilie zugeben und erneut gut mischen. Nun das Fleisch und Olivenöl zugeben und alles gut vermengen.",
+    "Abschmecken und mit Pommes Frites, Baguette oder Schwarzbrot servieren."
+   ],
+   "cover": "G:U_FY-S_ymT_YFzvuMYegl_JMk5WqTdhIbFK2Ja1VSOlk_T8Ixtlhai27Yz8zPP2ZIh0Wj3UFc78jKNY3yRluo-vS00aQkEqeXi8",
+   "pages": []
   }
  },
  "deleted": [
