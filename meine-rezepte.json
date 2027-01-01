@@ -3104,41 +3104,6 @@
     "G:tlHyEGOsINlr1MUWcFtdZtrqPIYeqkSp3XtMk8rdAr2zb8P0IxYqUZ3kOwPE0WkMhincAdLiKIlRwyjJ8uW4LPc",
     "G:13cgDyocEA3ASHlHUTGNUtd27fFOeUxOWXowMhLE_0FzC8vgaZKZKrTUm7jy-NCDhrjFTpigkeQqVKFXS9LeHw"
    ]
-  },
-  "brot-pouletauflauf": {
-   "n": "Brot-Pouletauflauf",
-   "port": 4,
-   "tags": [
-    "Gratin"
-   ],
-   "ing": [
-    "1 Zwiebel",
-    "2 Zweige Rosmarin",
-    "3 1/2 dl Milch",
-    "1/2 Becher Saurer Halbrahm",
-    "2 Eier",
-    "Salz, Pfeffer",
-    "1 EL Öl",
-    "2 Pouletbrüstli",
-    "100 g Champignons",
-    "2 Frühlingszwiebeln",
-    "1 Birne",
-    "2 Feigen",
-    "100 g Gorgonzola"
-   ],
-   "steps": [
-    "Zwiebel schälen, achteln und mit Rosmarin und Milch in einen Topf geben. Bei kleiner Hitze aufkochen lassen, vom Herd nehmen und etwas abkühlen lassen. Lauwarme Milch durch ein Sieb giessen, mit Sauerrahm und Eiern verquirlen und mit Salz und Pfeffer pikant abschmecken.",
-    "Pouletbrust mit Salz und Pfeffer würzen, in einer Bratpfanne im heissen Öl beidseitig scharf anbraten, in Tranchen schneiden.",
-    "Champignons in dünne Scheiben schneiden. Frühlingszwiebel mitsamt Grün in feine Streifen schneiden. Birne halbieren, entkernen und längs in dünne Scheiben schneiden. Feigen waschen, trocknen und in dünne Scheiben schneiden.",
-    "Brot in ca. 1 cm dicke Scheiben schneiden, zusammen mit den restlichen Zutaten in eine gefettete Auflaufform schichten. Gorgonzola klein würfeln und darauf verteilen.",
-    "Milch-Eiguss gleichmässig darüber giessen und im vorgeheizten Ofen (180 °C Ober-/Unterhitze) auf der untersten Schiene ca. 25 Minuten backen.",
-    "Hinweis: Brotmenge und Personenzahl sind auf dem Foto nicht angegeben."
-   ],
-   "cover": "G:FN2gKmJ9GkC9-0n2We50TAyaU-sPxVmCrpNHYkxQ0e2z2XTsoytoNX_-GyXT5asND4hcVy_qXrFEkkiB__vfkFM",
-   "pages": [
-    "G:ZWUiT960I3DOVtKPgmkDRlxcsd2JTfiaAh0-aivTJDVm9iGHvmHit0reMCznANe_RH7IavFVcuUJUf1fYAHZ8w",
-    "G:jLHm0oQqTNOCHp5pzAyjoMiEHjZ_-nhK0YYC1ymhOYb4lnoDTCHCi0q89PIVAExZ2N1b0XP_wR4Ujj3S8R-umc4"
-   ]
   }
  },
  "deleted": [
@@ -3150,6 +3115,7 @@
   "kartoffel-sauerteigbrot",
   "pizza-teig-caputo",
   "mohn-quark-kaiserschmarren-mit-zwetschgen",
-  "eglifilet-vom-blech"
+  "eglifilet-vom-blech",
+  "brot-pouletauflauf"
  ]
 }
