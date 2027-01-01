@@ -460,9 +460,9 @@ mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
 .sheet label:has(#cd-q){display:block}
 #cd-q{display:block;width:100%;box-sizing:border-box;margin-top:4px}
 
-/* Gekocht-Markierung */
-.card.cooked,.rrow.cooked{box-shadow:0 0 0 2px #d8c7a0,var(--shadow)}
-.ckm{color:#3a8a4a;font-size:.8em;font-weight:700;margin-left:.3em;white-space:nowrap}
-html[data-ck=border] .ckm{display:none}
-html[data-ck=check] .card.cooked,html[data-ck=check] .rrow.cooked{box-shadow:var(--shadow)}
+/* Gekocht-Markierung: Rahmen in wählbarer Farbe (--ck) */
+.card.cooked,.rrow.cooked{box-shadow:0 0 0 2px var(--ck,#d8c7a0),var(--shadow)}
+.ckrow{display:flex;gap:8px;align-items:center}
+.ckrow input[type=color]{width:56px;height:38px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .dbtn#cooked[aria-pressed=false]{filter:grayscale(1);opacity:.45}
+.filters .chip.sym1{padding-left:9px;padding-right:9px}

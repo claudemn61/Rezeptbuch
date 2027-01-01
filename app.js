@@ -180,7 +180,7 @@ const recent = () => store.get('rb_recent', []).map(id => byId[id]).filter(Boole
 const pushRecent = id => store.set('rb_recent', [id, ...store.get('rb_recent', []).filter(x => x !== id)].slice(0, 8));
 
 function miniCard(r) {
-  return `<a class="card mini" href="#/r/${r.id}">
+  return `<a class="card mini${ckCls(r)}" href="#/r/${r.id}">
     <div class="ph">${r.cover ? `<img loading="lazy" decoding="async" src="${esc(imgUrl(r.cover, 360))}" alt="">` : ''}</div>
     <div class="body"><h3>${esc(r.n)}</h3></div></a>`;
 }
@@ -1156,12 +1156,13 @@ function folderPhoto(id) {
   const best = c.find(r => r.ing && r.ing.length && r.steps && r.steps.length) || c[0];
   return best ? imgUrl(best.cover, 240) : '';
 }
+const CK_DEF = '#d8c7a0';
 function applySize() {
   $$('#photoseg [data-photos]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.photos === '1') === !!cfg.photos));
   document.documentElement.dataset.size = cfg.size; document.documentElement.dataset.rsize = cfg.rsize || 'm';
   $$('#rsizeseg [data-rsize]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rsize === (cfg.rsize || 'm')));
-  const ckv = store.get('rb_ck', 'both'); document.documentElement.dataset.ck = ckv;
-  $$('#ckseg [data-ck]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ck === ckv));
+  const ckc = store.get('rb_ckcol', '') || CK_DEF; document.documentElement.style.setProperty('--ck', ckc);
+  if ($('#ckcol')) $('#ckcol').value = ckc;
   updGrid();
   $$('#sizeseg [data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === cfg.size));
 }
@@ -1748,16 +1749,15 @@ function applyTheme() {
 }
 
 function renderFilters() {
-  const items = [['home', 'Home'], ['abc', 'ABC'], ['fav', 'Favoriten'], ['cooked', '✅ Gekocht']];
+  const items = [['home', 'Home'], ['abc', 'ABC'], ['fav', '★', 'Favoriten'], ['cooked', '✅', 'Gekocht']];
   const onHome = isHome() && !location.hash.startsWith('#/r/');
   const act = onHome ? 'home' : state.filter;
-  filtersEl.innerHTML = items.map(([k, l]) =>
-    `<button class="chip" type="button" data-f="${esc(k)}" aria-pressed="${act === k}">${esc(l)}</button>`).join('');
+  filtersEl.innerHTML = items.map(([k, l, al]) =>
+    `<button class="chip${al ? ' sym1' : ''}" type="button" data-f="${esc(k)}"${al ? ` aria-label="${esc(al)}" title="${esc(al)}"` : ''} aria-pressed="${act === k}">${esc(l)}</button>`).join('');
 }
 
 const rviewBtn = () => `<button type="button" class="chip vbtn ${state.rview === 'list' ? 'sym' : 'lst'}" id="rview" aria-label="${state.rview === 'list' ? 'Als Symbole anzeigen' : 'Als Liste anzeigen'}">${state.rview === 'list' ? 'Symbole' : 'Liste'}</button>`;
 const ckCls = r => state.cooked.has(r.id) ? ' cooked' : '';
-const ckMark = r => state.cooked.has(r.id) ? '<span class="ckm" title="schon gekocht">✓</span>' : '';
 const favBtn = r => `<button type="button" class="fstar" data-fstar="${esc(r.id)}" aria-pressed="${state.fav.has(r.id)}" aria-label="Favorit">${state.fav.has(r.id) ? '★' : '☆'}</button>`;
 function renderList() {
   state.rview = store.get('rb_rview', 'grid');
@@ -1783,18 +1783,18 @@ function renderList() {
   const hint = state.q && state.filter !== 'text'
     ? `<p class="hint">Suche in Titel, Zutaten und Zubereitung. Reine Foto-Rezepte werden nur über den Titel gefunden.</p>` : '';
   if (state.edit && !state.q && state.filter === 'fav') {
-    view.innerHTML = `<p class="hint2 fhint">Am ⠿ ziehen = Reihenfolge ändern · ✏️ = Rezept bearbeiten · ✕ = aus Favoriten entfernen</p><div class="rlist" id="frlist">${res.map(({ r }) => `<div class="rrow frow" data-id="${esc(r.id)}"><span class="fh" aria-label="Verschieben">⠿</span><span class="rph">${r.cover ? `<img loading="lazy" decoding="async" src="${esc(imgUrl(r.cover, 160))}" alt="">` : ''}</span><span class="rt"><b>${esc(r.n)}</b></span><button type="button" class="chip fb" data-fedit="${esc(r.id)}" aria-label="Rezept bearbeiten">✏️</button><button type="button" class="chip fb" data-frm="${esc(r.id)}" aria-label="Aus Favoriten entfernen">✕</button></div>`).join('')}</div>`;
+    view.innerHTML = `<p class="hint2 fhint">Am ⠿ ziehen = Reihenfolge ändern · ✏️ = Rezept bearbeiten · ✕ = aus Favoriten entfernen</p><div class="rlist" id="frlist">${res.map(({ r }) => `<div class="rrow frow${ckCls(r)}" data-id="${esc(r.id)}"><span class="fh" aria-label="Verschieben">⠿</span><span class="rph">${r.cover ? `<img loading="lazy" decoding="async" src="${esc(imgUrl(r.cover, 160))}" alt="">` : ''}</span><span class="rt"><b>${esc(r.n)}</b></span><button type="button" class="chip fb" data-fedit="${esc(r.id)}" aria-label="Rezept bearbeiten">✏️</button><button type="button" class="chip fb" data-frm="${esc(r.id)}" aria-label="Aus Favoriten entfernen">✕</button></div>`).join('')}</div>`;
     return;
   }
   if (state.rview === 'list') {
-    view.innerHTML = head + hint + '<div class="rlist">' + res.map(({ r }) => `<a class="rrow${ckCls(r)}" href="#/r/${r.id}"><span class="rph">${r.cover ? `<img loading="lazy" decoding="async" src="${esc(imgUrl(r.cover, 160))}" alt="">` : ''}</span><span class="rt"><b>${highlight(r.n, t)}${ckMark(r)}</b><small>${foldersOf(r).map(x => esc(folderName(x))).join(' · ')}${r.hasText ? '' : ' · Foto'}</small></span>${favBtn(r)}</a>`).join('') + '</div>';
+    view.innerHTML = head + hint + '<div class="rlist">' + res.map(({ r }) => `<a class="rrow${ckCls(r)}" href="#/r/${r.id}"><span class="rph">${r.cover ? `<img loading="lazy" decoding="async" src="${esc(imgUrl(r.cover, 160))}" alt="">` : ''}</span><span class="rt"><b>${highlight(r.n, t)}</b><small>${foldersOf(r).map(x => esc(folderName(x))).join(' · ')}${r.hasText ? '' : ' · Foto'}</small></span>${favBtn(r)}</a>`).join('') + '</div>';
     return;
   }
   view.innerHTML = head + hint + '<div class="grid">' + res.map(({ r, hit }) => {
     const sn = snippet(r, hit, t);
     return `<a class="card${ckCls(r)}" href="#/r/${r.id}">
       <div class="ph">${r.cover ? `<img loading="lazy" decoding="async" src="${esc(imgUrl(r.cover, 480))}" alt="">` : ''}</div>
-      <div class="body"><h3>${highlight(r.n, t)}${ckMark(r)}</h3>
+      <div class="body"><h3>${highlight(r.n, t)}</h3>
       ${sn ? `<div class="sn">${sn}</div>` : ''}
       <div class="tags">${foldersOf(r).map(x => `<span class="tag">${esc(folderName(x))}</span>`).join('')}${r.hasText ? '' : '<span class="tag photo">Foto</span>'}</div></div>${favBtn(r)}</a>`;
   }).join('') + '</div>';
@@ -1937,6 +1937,7 @@ clearEl.addEventListener('click', () => { qEl.value = ''; state.q = ''; refresh(
 $('#brand').addEventListener('click', () => { qEl.value = ''; state.q = ''; state.filter = 'alle'; state.browse = false; state.edit = false; state.scroll = 0; renderFilters(); if (location.hash) location.hash = ''; else route(); });
 view.addEventListener('click', e => { const lib = e.target.closest('[data-lib]'); if (lib) { e.preventDefault(); openLib(lib.dataset.lib); return; } });
 view.addEventListener('click', e => { const lb = e.target.closest('[data-letter]'); if (!lb) return; state.letter = lb.dataset.letter; refresh(); window.scrollTo(0, 0); });
+document.addEventListener('input', e => { if (e.target.id === 'ckcol') { store.set('rb_ckcol', e.target.value); document.documentElement.style.setProperty('--ck', e.target.value); } });
 filtersEl.addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   if (b.dataset.f === 'home') { qEl.value = ''; state.q = ''; state.filter = 'alle'; state.browse = false; state.edit = false; if (location.hash) { location.hash = ''; return; } }
@@ -2119,8 +2120,7 @@ const onSet = async e => {
   const gb = e.target.closest('#gridseg [data-grid]');
   if (gb) { if (gb.dataset.grid === 'off') { cfg.layouts[gridKey(null)] = { n: gridCount(null), id: 'off' }; store.set('rb_layouts', cfg.layouts); refresh(); updGrid(); } else openGrid(null); return; }
   if (sz) { cfg.size = sz.dataset.size; store.set('rb_size', cfg.size); applySize(); return; }
-  const ckm = e.target.closest('#ckseg [data-ck]');
-  if (ckm) { store.set('rb_ck', ckm.dataset.ck); applySize(); return; }
+  if (e.target.closest('#ckreset')) { store.set('rb_ckcol', ''); applySize(); return; }
   const ph = e.target.closest('#photoseg [data-photos]');
   if (ph) { cfg.photos = ph.dataset.photos === '1'; store.set('rb_photos', cfg.photos); applySize(); refresh(); return; }
   if (e.target.closest('#tokpaste')) {
