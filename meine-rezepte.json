@@ -1395,7 +1395,7 @@
   },
   {
    "id": "eieromeletten-mit-huttenkase",
-   "n": "Eieromeletten mit Hüttenkäse",
+   "n": "Eieromeletten, Avocado und Hüttenkäse",
    "folder": "Eierspeisen",
    "src": "",
    "tags": [],
@@ -1421,7 +1421,8 @@
    ],
    "cover": "img/u/eieromeletten-mit-huttenkase-1.jpg",
    "pages": [],
-   "added": "2027-01-01"
+   "added": "2027-01-01",
+   "port": 4
   }
  ],
  "overrides": {
