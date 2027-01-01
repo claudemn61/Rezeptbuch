@@ -2388,10 +2388,6 @@
    "cover": "img/u/pilzragout-mit-pasta-mx1sszyp-a0.jpg",
    "pages": []
   },
-  "rahm-geschnetzeltes": {
-   "cover": "img/u/rahm-geschnetzeltes-mx1stbkm-a0.jpg",
-   "pages": []
-  },
   "ratatouille-krapfli": {
    "cover": "img/u/ratatouille-krapfli-mx1stdv8-a0.jpg",
    "pages": []
@@ -3116,6 +3112,7 @@
   "pizza-teig-caputo",
   "mohn-quark-kaiserschmarren-mit-zwetschgen",
   "eglifilet-vom-blech",
-  "brot-pouletauflauf"
+  "brot-pouletauflauf",
+  "rahm-geschnetzeltes"
  ]
 }
