@@ -78,7 +78,7 @@ setUserRecipes(store.get('rb_userrec', null));
 const folders = [...new Set(BASE.map(r => r.folder))].sort((a, b) => a.localeCompare(b, 'de'));
 
 /* ---------- Zustand ---------- */
-const state = {
+const state = { ck: false,
   letter: '',
   q: '',
   filter: 'alle',   // alle | fav | text | foto | <Ordnername>
@@ -103,9 +103,8 @@ function search(q) {
   // Ordner mit Unterordnern: ohne Suchbegriff nur die direkt zugeordneten Rezepte, den Rest zeigen die Unterordner
   const fset = FB[state.filter] ? (!t.length && kids(state.filter).some(f => f.show) ? new Set([state.filter]) : subtree(state.filter)) : null;
   let list = R.filter(r => {
-    if (ck && !state.cooked.has(r.id)) return false;
+    if ((ck || state.ck) && !state.cooked.has(r.id)) return false;
     switch (state.filter) {
-      case 'cooked': return state.cooked.has(r.id);
       case 'fav': return state.fav.has(r.id) && !isCocktail(r);
       case 'text': return r.hasText;
       case 'foto': return !r.hasText;
@@ -247,7 +246,8 @@ const baseFolders = r => {
 const isFolderTag = t => cfg.folders.some(f => f.id === t || f.name.toLowerCase() === String(t).toLowerCase());
 const foldersOf = r => { const a = (cfg.assign[r.id] || []).filter(x => FB[x]); return a.length ? a : baseFolders(r); };
 const folderName = id => (FB[id] || {}).name || id;
-const countIn = id => { const s = subtree(id); return R.filter(r => foldersOf(r).some(x => s.has(x))).length; };
+const ckOnly = () => state.ck && !state.edit; /* ✅-Modus: nur gekochte Rezepte, Ordnerstruktur wie auf Home */
+const countIn = id => { const s = subtree(id); return R.filter(r => (!ckOnly() || state.cooked.has(r.id)) && foldersOf(r).some(x => s.has(x))).length; };
 function pathOf(id) { const p = []; let f = FB[id], n = 0; while (f && n++ < 60) { p.unshift(f); f = f.parent && FB[f.parent]; } return p; }
 const rootOf = id => (pathOf(id)[0] || {}).id;
 function flat(parent = null, depth = 0, skip = null) {
@@ -1297,7 +1297,7 @@ function openCocktails(fromSite) {
 /* ---------- Startbildschirm & Ordnerseiten ---------- */
 
 function tileHtml(f) {
-  const sub = kids(f.id).length;
+  const sub = kids(f.id).filter(k => !ckOnly() || countIn(k.id)).length;
   const ph = cfg.photos ? folderPhoto(f.id) : '';
   return `<button class="tile${f.show ? '' : ' off'}${ph ? ' hasphoto' : ''}" type="button" data-folder="${esc(f.id)}" style="--c:${esc(f.color)}">
     ${ph ? `<span class="ic photo" style="background-image:url('${esc(ph)}')"></span>` : `<span class="ic">${esc(f.icon)}</span>`}<b>${esc(f.name)}</b><small>${countIn(f.id)}${sub ? ' · ' + sub + '📁' : ''}</small>${state.edit ? '<i class="pen">✎</i>' : ''}</button>`;
@@ -1338,10 +1338,10 @@ function fitLayout() {
 new MutationObserver(fitLayout).observe($('#view'), { childList: true, subtree: true });
 window.addEventListener('resize', fitLayout);
 function tilesBlock(parent) {
-  const list = kids(parent).filter(f => state.edit || f.show);
-  const allTile = parent ? '' : `<button class="tile all fixed${cfg.photos ? ' hasphoto' : ''}" type="button" data-folder="alle" style="--c:#46604b">${cfg.photos ? `<span class="ic photo" style="background-image:url('${ALLE_FOTO}')"></span>` : '<span class="ic">📖</span>'}<b>Alle Rezepte</b><small>${R.length}</small></button>`;
+  const list = kids(parent).filter(f => state.edit || (f.show && (!ckOnly() || countIn(f.id))));
+  const allTile = parent ? '' : `<button class="tile all fixed${cfg.photos ? ' hasphoto' : ''}" type="button" data-folder="alle" style="--c:#46604b">${cfg.photos ? `<span class="ic photo" style="background-image:url('${ALLE_FOTO}')"></span>` : '<span class="ic">📖</span>'}<b>Alle Rezepte</b><small>${ckOnly() ? R.filter(r => state.cooked.has(r.id)).length : R.length}</small></button>`;
   if (!list.length && !state.edit && parent) return '';
-  const lay = state.edit || parent ? null : activeLayout(parent); /* Raster nur auf Home */
+  const lay = state.edit || parent || state.ck ? null : activeLayout(parent); /* Raster nur auf Home */
   let tiles = [allTile, ...list.map(tileHtml)].filter(Boolean);
   if (lay) {
     tiles = tiles.map((h, i) => { const [x, y, w, hh] = lay.cells[i] || [0, 0, 1, 1]; return h.replace('style="--c:', `data-w="${w}" style="grid-column:${x + 1} / span ${w};grid-row:${y + 1} / span ${hh};--c:`); });
@@ -1393,15 +1393,17 @@ function barHtml() {
 }
 function renderHome() {
   state.nav = null;
-  countEl.textContent = R.length;
+  const nck = R.filter(r => state.cooked.has(r.id)).length;
+  countEl.textContent = ckOnly() ? nck + '/' + R.length : R.length;
   clearEl.hidden = true;
-  const rec = recent().slice(0, 6);
-  const fav = R.filter(r => state.fav.has(r.id) && !isCocktail(r));
+  const rec = ckOnly() ? [] : recent().slice(0, 6);
+  const fav = ckOnly() ? [] : R.filter(r => state.fav.has(r.id) && !isCocktail(r));
+  if (ckOnly() && !nck) { view.innerHTML = `<section class="home">${barHtml()}<div class="empty"><b>Noch nichts als gekocht markiert</b>Tippe im Rezept auf ✅, dann erscheint es hier.</div></section>`; return; }
   view.innerHTML = `
     <section class="home${state.edit ? ' editing' : ''}">
       ${barHtml()}
       ${tilesBlock(null)}
-      ${state.edit ? '' : `<button class="chip big" type="button" id="libhome">📚 Basiswissen</button>
+      ${state.edit || state.ck ? '' : `<button class="chip big" type="button" id="libhome">📚 Basiswissen</button>
       <button class="chip big" type="button" id="random">🎲 Was koche ich heute?</button>
       ${rec.length ? `<h3 class="sec">Zuletzt angesehen</h3><div class="strip">${rec.map(miniCard).join('')}</div>` : ''}
       ${fav.length ? `<h3 class="sec">Favoriten</h3><div class="strip">${fav.map(miniCard).join('')}</div>` : ''}`}
@@ -1751,7 +1753,7 @@ function applyTheme() {
 function renderFilters() {
   const items = [['home', 'Home'], ['abc', 'ABC'], ['fav', '★', 'Favoriten'], ['cooked', '✅', 'Gekocht']];
   const onHome = isHome() && !location.hash.startsWith('#/r/');
-  const act = onHome ? 'home' : state.filter;
+  const act = state.ck ? 'cooked' : onHome ? 'home' : state.filter;
   filtersEl.innerHTML = items.map(([k, l, al]) =>
     `<button class="chip${al ? ' sym1' : ''}" type="button" data-f="${esc(k)}"${al ? ` aria-label="${esc(al)}" title="${esc(al)}"` : ''} aria-pressed="${act === k}">${esc(l)}</button>`).join('');
 }
@@ -1934,14 +1936,15 @@ window.addEventListener('scroll', () => { if (!location.hash.startsWith('#/r/'))
 qEl.addEventListener('input', () => { state.q = qEl.value.trim(); refresh(); });
 qEl.addEventListener('keydown', e => { if (e.key === 'Enter') qEl.blur(); if (e.key === 'Escape') { qEl.value = ''; state.q = ''; refresh(); } });
 clearEl.addEventListener('click', () => { qEl.value = ''; state.q = ''; refresh(); qEl.focus(); });
-$('#brand').addEventListener('click', () => { qEl.value = ''; state.q = ''; state.filter = 'alle'; state.browse = false; state.edit = false; state.scroll = 0; renderFilters(); if (location.hash) location.hash = ''; else route(); });
+$('#brand').addEventListener('click', () => { state.ck = false; qEl.value = ''; state.q = ''; state.filter = 'alle'; state.browse = false; state.edit = false; state.scroll = 0; renderFilters(); if (location.hash) location.hash = ''; else route(); });
 view.addEventListener('click', e => { const lib = e.target.closest('[data-lib]'); if (lib) { e.preventDefault(); openLib(lib.dataset.lib); return; } });
 view.addEventListener('click', e => { const lb = e.target.closest('[data-letter]'); if (!lb) return; state.letter = lb.dataset.letter; refresh(); window.scrollTo(0, 0); });
 document.addEventListener('input', e => { if (e.target.id === 'ckcol') { store.set('rb_ckcol', e.target.value); document.documentElement.style.setProperty('--ck', e.target.value); } });
 filtersEl.addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
-  if (b.dataset.f === 'home') { qEl.value = ''; state.q = ''; state.filter = 'alle'; state.browse = false; state.edit = false; if (location.hash) { location.hash = ''; return; } }
-  else { state.filter = b.dataset.f; state.letter = ''; state.browse = true; state.edit = false; }
+  if (b.dataset.f === 'cooked' && !state.ck) { state.ck = true; state.filter = 'alle'; state.letter = ''; state.browse = false; state.edit = false; qEl.value = ''; state.q = ''; if (location.hash) { location.hash = ''; return; } }
+  else if (b.dataset.f === 'home' || b.dataset.f === 'cooked') { state.ck = false; qEl.value = ''; state.q = ''; state.filter = 'alle'; state.browse = false; state.edit = false; if (location.hash) { location.hash = ''; return; } }
+  else { state.ck = false; state.filter = b.dataset.f; state.letter = ''; state.browse = true; state.edit = false; }
   renderFilters(); refresh(); window.scrollTo(0, 0);
 });
 document.addEventListener('keydown', e => {
